@@ -1,0 +1,125 @@
+.menu-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 35px 5% 60px;
+}
+
+.menu-title {
+  text-align: center;
+  font-size: 36px;
+  color: #514437;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+/* Human / Dog nappulat */
+.menu-switch {
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto 45px;
+  padding: 4px;
+  background-color: #e4d7c3;
+  border-radius: 30px;
+}
+
+.menu-switch button {
+  border: none;
+  background: transparent;
+  color: #514437;
+  padding: 9px 22px;
+  border-radius: 25px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-switch button.active {
+  background-color: #514437;
+  color: white;
+}
+
+/* Menu osiot */
+.menu-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+  margin-bottom: 45px;
+}
+
+.menu-section.reverse .menu-image {
+  order: -1;
+}
+
+.menu-text h2 {
+  font-size: 30px;
+  color: #514437;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.menu-item {
+  margin-bottom: 22px;
+}
+
+.menu-item h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #514437;
+}
+
+.menu-item p {
+  font-size: 14px;
+  color: #81776d;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.menu-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  border-radius: 3px;
+  object-position: center 75%;
+}
+
+/* Mobiilinäkymä */
+@media (max-width: 650px) {
+  .menu-page {
+    padding: 25px 20px 40px;
+  }
+
+  .menu-title {
+    font-size: 30px;
+    margin-bottom: 25px;
+  }
+
+  .menu-switch {
+    margin-bottom: 35px;
+  }
+
+  .menu-section {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 40px;
+  }
+
+  .menu-section.reverse .menu-image {
+    order: 0;
+  }
+
+  .menu-text h2 {
+    font-size: 26px;
+    margin-bottom: 18px;
+  }
+
+  .menu-item {
+    margin-bottom: 18px;
+  }
+
+  .menu-image {
+    aspect-ratio: 16 / 10;
+  }
+}

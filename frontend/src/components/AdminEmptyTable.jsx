@@ -1,11 +1,3 @@
-/**
- * Empty table placeholder for the admin pages.
- * Shows the planned columns until data comes from the database.
- * @param {object} props
- * @param {string} props.title heading of the panel
- * @param {string[]} props.columns column headings
- * @param {string} props.message text shown when there are no rows
- */
 const AdminEmptyTable = ({ title, columns, message }) => {
   return (
     <section className="admin-panel">

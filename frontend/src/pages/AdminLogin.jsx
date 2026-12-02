@@ -5,7 +5,7 @@ import { isAdminLoggedIn, loginAdmin } from "../utils/adminAuth";
 import "./AdminLogin.css";
 
 const AdminLogin = () => {
-  const [inputs, setInputs] = useState({ username: "", password: "" });
+  const [inputs, setInputs] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
@@ -17,12 +17,13 @@ const AdminLogin = () => {
     setInputs({ ...inputs, [event.target.name]: event.target.value });
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (loginAdmin(inputs.username, inputs.password)) {
+    try {
+      await loginAdmin(inputs.email, inputs.password);
       navigate("/admin");
-    } else {
-      setError("Wrong username or password");
+    } catch (err) {
+      setError(err.message);
     }
   };
 
@@ -37,13 +38,14 @@ const AdminLogin = () => {
 
         <h1>Admin login</h1>
 
-        <label htmlFor="username">
-          Username
+        <label htmlFor="email">
+          Email
           <input
-            id="username"
-            name="username"
-            autoComplete="username"
-            value={inputs.username}
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={inputs.email}
             onChange={handleChange}
             required
           />
@@ -71,7 +73,9 @@ const AdminLogin = () => {
         <button type="submit" className="admin-login-button">
           Log in
         </button>
-        <p className="admin-login-hint">Demo login: admin / admin123</p>
+        <p className="admin-login-hint">
+          Demo login: admin@lazypom.fi / admin123
+        </p>
       </form>
     </section>
   );

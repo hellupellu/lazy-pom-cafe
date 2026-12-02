@@ -1,27 +1,38 @@
-// väliaikainen sisäänkirjautuminen
-
-const ADMIN_USERNAME = "admin";
-const ADMIN_PASSWORD = "admin123";
+import fetchData from "./fetchData";
 const TOKEN_KEY = "adminToken";
 
-/**
- * @param {string} username
- * @param {string} password
- * @return {boolean} true kun kirjautuminen onnistuu
- */
-
-const loginAdmin = (username, password) => {
-  if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
-    localStorage.setItem(TOKEN_KEY, "demo-token");
-    return true;
+const loginAdmin = async (email, password) => {
+  const result = await fetchData("/auth/login", {
+    method: "POST",
+    body: { email, password },
+  });
+  if (result.user.role !== "admin") {
+    throw new Error("This account has no admin rights");
   }
-  return false;
+  localStorage.setItem(TOKEN_KEY, result.token);
 };
 
 const logoutAdmin = () => {
   localStorage.removeItem(TOKEN_KEY);
 };
 
-const isAdminLoggedIn = () => localStorage.getItem(TOKEN_KEY) === "demo-token";
+const readToken = () => {
+  try {
+    const token = localStorage.getItem(TOKEN_KEY);
+    const payload = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return JSON.parse(atob(payload));
+  } catch {
+    return null;
+  }
+};
 
-export { loginAdmin, logoutAdmin, isAdminLoggedIn };
+const isAdminLoggedIn = () => {
+  const payload = readToken();
+  return Boolean(
+    payload && payload.role === "admin" && payload.exp * 1000 > Date.now(),
+  );
+};
+
+const getAdminName = () => readToken()?.name ?? "admin";
+
+export { loginAdmin, logoutAdmin, isAdminLoggedIn, getAdminName };

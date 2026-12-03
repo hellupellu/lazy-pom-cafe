@@ -28,7 +28,7 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: 5px;
+  border-radius: 30px;
   display: block;
 }
 /* Galleriakuvien napit */
@@ -38,7 +38,7 @@
   background: none;
   cursor: pointer;
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: 30px;
 }
 
 .gallery-container button img {
@@ -77,7 +77,7 @@
   aspect-ratio: auto;
   object-fit: contain;
   display: block;
-  border-radius: 5px;
+  border-radius: 30px;
 }
 
 /* Sulkemisrasti */
@@ -103,7 +103,7 @@
   margin: 30px auto 0;
   padding: 5px 30px;
   background-color: #e8d8c5;
-  border-radius: 8px;
+  border-radius: 20px;
 }
 
 .gallery-invitation h4 {

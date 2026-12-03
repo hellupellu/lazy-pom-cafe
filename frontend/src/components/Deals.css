@@ -1,6 +1,6 @@
 .deals {
   padding: 50px 5%;
-  background-color: rgb(243, 231, 217);
+  background-color: #f6ebdd;
 }
 
 .deals h2 {
@@ -24,7 +24,7 @@
   aspect-ratio: 1 / 1;
   object-fit: cover;
   display: block;
-  border-radius: 5px;
+  border-radius: 30px;
   margin-bottom: 15px;
 }
 
@@ -37,19 +37,20 @@
 
 .deal-info h3 {
   font-size: 20px;
-  font-weight: 500;
   margin: 0;
+  font-weight: bold;
+  color: #514437;
 }
 
 .deal-info span {
   font-size: 18px;
   font-weight: 600;
-  color: #5e503f;
+  color: #514437;
 }
 
 .deal-card p {
   font-size: 15px;
-  color: #5e503f;
+  color: #514437;
   line-height: 1.5;
 }
 

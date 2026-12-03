@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 15px 75px;
-  background-color: rgb(243, 231, 217);
+  background-color: #e8d8c5;
 }
 
 .navbar-left,
@@ -53,8 +53,8 @@
 .login-button {
   background-color: rgb(94, 62, 39);
   color: white !important;
-  padding: 10px 17px;
-  border-radius: 5px;
+  padding: 13px 20px;
+  border-radius: 20px;
   text-decoration: none;
   font-weight: 600;
   text-transform: uppercase;
@@ -86,7 +86,7 @@
   }
 
   .login-button {
-    padding: 9px 13px;
+    padding: 11px 15px;
     font-size: 13px;
   }
 }
@@ -122,6 +122,6 @@
 
   .login-button {
     font-size: 11px;
-    padding: 7px 10px;
+    padding: 11px 14px;
   }
 }

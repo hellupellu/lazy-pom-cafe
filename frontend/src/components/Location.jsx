@@ -18,13 +18,17 @@ function Location() {
 
       <div className="location-container">
         <div className="location-info">
-          <h3>Find us</h3>
+          <h3>Find us:</h3>
           <p>Leiritie 1</p>
           <p>01600 Vantaa</p>
 
-          <h3>Opening Hours</h3>
+          <h3>Opening Hours:</h3>
           <p>Mon to Fri: 10:00 - 18:00</p>
           <p>Sat to Sun: 12:00 - 18:00</p>
+
+          <h3>Contact:</h3>
+          <p>Email: info@lazypomcafe.fi</p>
+          <p>Phone: +358 123 456 789</p>
         </div>
 
         <div className="location-map">

@@ -52,7 +52,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 1px;
   font-weight: 600;
-  border-radius: 5px;
+  border-radius: 20px;
 }
 
 .menu-button:hover {

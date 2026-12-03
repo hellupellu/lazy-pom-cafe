@@ -20,9 +20,13 @@
 }
 
 .location-info {
+  padding: 25px 25px 25px 40px;
   background-color: #e8d8c5;
-  padding: 25px;
-  border-radius: 8px;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
 }
 
 .location-info h3 {
@@ -42,8 +46,8 @@
 }
 
 .location-map {
-  height: 350px;
-  border-radius: 8px;
+  height: 420px;
+  border-radius: 30px;
   overflow: hidden;
 }
 

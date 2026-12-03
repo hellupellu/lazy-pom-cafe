@@ -1,10 +1,26 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import "./Navbar.css";
+
 const logo = "/lazypomlogo.png";
 
 const Navbar = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
-    <header className="navbar">
+    <header className={`navbar ${isScrolled ? "scrolled" : ""}`}>
       <nav className="navbar-left">
         <Link to="/" className="underline">
           Home

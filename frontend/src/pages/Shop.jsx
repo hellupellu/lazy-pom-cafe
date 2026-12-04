@@ -3,60 +3,10 @@ import { Link } from "react-router";
 import { useCartContext } from "../hooks/contextHooks";
 import "./Shop.css";
 import SideCart from "../components/SideCart";
-
-// Testituotteet, myöhemmin haetaan API:sta
-const products = [
-  {
-    product_id: 1,
-    name: "Focaccia bread with jamon serrano",
-    description: "Daily food",
-    price: 5.9,
-    image_url: "/food.jpg",
-    category: "food",
-  },
-  {
-    product_id: 2,
-    name: "Flat white",
-    description: "Daily drink",
-    price: 3.9,
-    image_url: "/drink.jpg",
-    category: "drink",
-  },
-  {
-    product_id: 3,
-    name: "Chicken jerky",
-    description: "Daily dog treat",
-    price: 1.5,
-    image_url: "/dogtreat.jpg",
-    category: "dog_treat",
-  },
-  {
-    product_id: 4,
-    name: "Lentil soup",
-    description: "Warm soup with fresh bread",
-    price: 6.5,
-    image_url: "/food.jpg",
-    category: "food",
-  },
-  {
-    product_id: 6,
-    name: "Oat latte",
-    description: "Espresso with oat milk",
-    price: 4.2,
-    image_url: "/drink.jpg",
-    category: "drink",
-  },
-  {
-    product_id: 7,
-    name: "Pumpkin biscuit",
-    description: "Baked in-house for dogs",
-    price: 1.8,
-    image_url: "/dogtreat.jpg",
-    category: "dog_treat",
-  },
-];
+import { useProducts } from "../hooks/productHooks";
 
 function Shop() {
+  const { products, loading, error } = useProducts();
   const [activeMenu, setActiveMenu] = useState("human");
   const [showInfo, setShowInfo] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -132,7 +82,13 @@ function Shop() {
           </button>
         </div>
 
-        <p>{filteredProducts.length} products</p>
+        {loading ? (
+          <p>Loading products...</p>
+        ) : error ? (
+          <p>Could not load products: {error}</p>
+        ) : (
+          <p>{filteredProducts.length} products</p>
+        )}
 
         <div className="shop-notifications">
           {messages.map((message) => (

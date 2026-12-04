@@ -1,4 +1,5 @@
 import express from "express";
+import { upload } from "../utils/upload.js";
 import { body, param } from "express-validator";
 import {
   getProducts,
@@ -6,6 +7,7 @@ import {
   postProduct,
   putProduct,
   deleteProduct,
+  postProductImage,
 } from "../controllers/product-controller.js";
 import {
   authenticateToken,
@@ -45,6 +47,14 @@ productRouter
     validationErrors,
     postProduct,
   );
+
+productRouter.post(
+  "/upload",
+  authenticateToken,
+  requireAdmin,
+  upload.single("image"),
+  postProductImage,
+);
 
 productRouter
   .route("/:id")

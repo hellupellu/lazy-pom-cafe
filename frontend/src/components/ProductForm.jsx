@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const MENU_TYPES = [
   { value: "regular", label: "Regular" },
@@ -23,7 +23,13 @@ const emptyProduct = {
   allergens: [],
 };
 
-const ProductForm = ({ product, allergens, onSave, onCancel }) => {
+const ProductForm = ({
+  product,
+  allergens,
+  onSave,
+  onCancel,
+  uploadProductImage,
+}) => {
   const [inputs, setInputs] = useState(
     product
       ? {
@@ -40,6 +46,40 @@ const ProductForm = ({ product, allergens, onSave, onCancel }) => {
   );
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [preview, setPreview] = useState(product?.image_url ?? "");
+
+  useEffect(() => {
+    return () => {
+      if (preview.startsWith("blob:")) {
+        URL.revokeObjectURL(preview);
+      }
+    };
+  }, [preview]);
+
+  const handleImageChange = (event) => {
+    const file = event.target.files[0];
+
+    if (!file) {
+      return;
+    }
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Please select a JPG, PNG or WebP image.");
+      event.target.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError("Image must be 5 MB or smaller.");
+      event.target.value = "";
+      return;
+    }
+
+    setError("");
+    setSelectedFile(file);
+    setPreview(URL.createObjectURL(file));
+  };
 
   const handleChange = (event) => {
     setInputs({ ...inputs, [event.target.name]: event.target.value });
@@ -56,10 +96,22 @@ const ProductForm = ({ product, allergens, onSave, onCancel }) => {
     event.preventDefault();
     setSaving(true);
     setError("");
+
     try {
-      await onSave({ ...inputs, price: Number(inputs.price) });
+      let imageUrl = inputs.image_url;
+
+      if (selectedFile) {
+        imageUrl = await uploadProductImage(selectedFile);
+      }
+
+      await onSave({
+        ...inputs,
+        price: Number(inputs.price),
+        image_url: imageUrl,
+      });
     } catch (err) {
       setError(err.message);
+    } finally {
       setSaving(false);
     }
   };
@@ -140,23 +192,21 @@ const ProductForm = ({ product, allergens, onSave, onCancel }) => {
           />
         </label>
 
-        <label htmlFor="image_url">
-          Image
+        <label htmlFor="image">
+          Product image
           <input
-            id="image_url"
-            name="image_url"
-            maxLength={255}
-            list="image-options"
-            placeholder="/food.jpg"
-            value={inputs.image_url}
-            onChange={handleChange}
+            id="image"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handleImageChange}
           />
-          <datalist id="image-options">
-            <option value="/food.jpg" />
-            <option value="/drink.jpg" />
-            <option value="/dogtreat.jpg" />
-          </datalist>
         </label>
+
+        {preview && (
+          <div className="admin-image-preview">
+            <img src={preview} alt="Product preview" />
+          </div>
+        )}
       </div>
 
       <label htmlFor="description">

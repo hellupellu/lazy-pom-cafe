@@ -8,8 +8,15 @@ const formatMenuType = (type) =>
 const formatCategory = (category) => category.replace("_", " ");
 
 const AdminProducts = () => {
-  const { products, loading, error, addProduct, updateProduct, deleteProduct } =
-    useProducts();
+  const {
+    products,
+    loading,
+    error,
+    addProduct,
+    updateProduct,
+    deleteProduct,
+    uploadProductImage,
+  } = useProducts();
   const allergens = useAllergens();
   const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState({ text: "", type: "success" });
@@ -66,6 +73,7 @@ const AdminProducts = () => {
           allergens={allergens}
           onSave={handleSave}
           onCancel={() => setEditing(null)}
+          uploadProductImage={uploadProductImage}
         />
       </section>
 

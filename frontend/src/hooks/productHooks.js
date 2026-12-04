@@ -22,6 +22,29 @@ const useProducts = () => {
     loadProducts();
   }, [loadProducts]);
 
+  const uploadProductImage = async (file) => {
+    const formData = new FormData();
+    formData.append("image", file);
+
+    const token = localStorage.getItem("adminToken");
+
+    const response = await fetch("/api/v1/products/upload", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: formData,
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Image upload failed.");
+    }
+
+    return data.image_url;
+  };
+
   const addProduct = async (product) => {
     await fetchData("/products", { method: "POST", body: product });
     await loadProducts();
@@ -37,7 +60,15 @@ const useProducts = () => {
     await loadProducts();
   };
 
-  return { products, loading, error, addProduct, updateProduct, deleteProduct };
+  return {
+    products,
+    loading,
+    error,
+    addProduct,
+    updateProduct,
+    deleteProduct,
+    uploadProductImage,
+  };
 };
 
 const useAllergens = () => {

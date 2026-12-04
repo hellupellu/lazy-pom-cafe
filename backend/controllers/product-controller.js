@@ -40,6 +40,19 @@ const getProductById = async (req, res, next) => {
   }
 };
 
+const postProductImage = (req, res, next) => {
+  if (!req.file) {
+    const error = new Error("Please select an image.");
+    error.status = 400;
+    return next(error);
+  }
+
+  res.status(201).json({
+    message: "Image uploaded.",
+    image_url: `/api/v1/uploads/${req.file.filename}`,
+  });
+};
+
 const postProduct = async (req, res, next) => {
   try {
     const result = await addProduct(req.body);
@@ -77,4 +90,11 @@ const deleteProduct = async (req, res, next) => {
   }
 };
 
-export { getProducts, getProductById, postProduct, putProduct, deleteProduct };
+export {
+  getProducts,
+  getProductById,
+  postProduct,
+  putProduct,
+  deleteProduct,
+  postProductImage,
+};

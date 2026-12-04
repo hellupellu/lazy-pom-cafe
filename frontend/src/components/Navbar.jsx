@@ -6,11 +6,8 @@ const logo = "/lazypomlogo.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    !!localStorage.getItem("customerToken"),
-  );
-
-  const location = useLocation();
+  useLocation();
+  const isLoggedIn = !!localStorage.getItem("customerToken");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,10 +20,6 @@ const Navbar = () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
-
-  useEffect(() => {
-    setIsLoggedIn(!!localStorage.getItem("customerToken"));
-  }, [location.pathname]);
 
   return (
     <>

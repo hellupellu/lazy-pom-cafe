@@ -1,18 +1,22 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { useCartContext } from "../hooks/contextHooks";
 import "./Checkout.css";
 
 function Checkout() {
   const { cartItems } = useCartContext();
+  const navigate = useNavigate();
 
   const [step, setStep] = useState(1);
-
   const [pickupDate, setPickupDate] = useState("");
   const [pickupTime, setPickupTime] = useState("");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+
+  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const today = new Date();
 
@@ -39,6 +43,48 @@ function Checkout() {
   for (const item of cartItems) {
     totalPrice += item.price * item.quantity;
   }
+
+  const placeOrder = async () => {
+    setError("");
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/v1/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          pickupDate,
+          pickupTime,
+          items: cartItems.map((item) => ({
+            product_id: item.product_id,
+            quantity: item.quantity,
+          })),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Could not place order");
+      }
+
+      navigate("/order-confirmation", {
+        state: {
+          orderId: data.orderId,
+          pickupDate,
+          pickupTime,
+          items: cartItems,
+          totalPrice: data.totalPrice,
+        },
+      });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <main className="checkout">
@@ -72,16 +118,22 @@ function Checkout() {
                       {pickupTimes.map((time) => {
                         const startHour = Number(time.slice(0, 2));
 
+                        const isWeekend =
+                          new Date(`${pickupDate}T12:00:00`).getDay() === 0 ||
+                          new Date(`${pickupDate}T12:00:00`).getDay() === 6;
+
                         const isPast =
                           pickupDate === todayString &&
                           startHour <= today.getHours();
+
+                        const isClosed = isWeekend && startHour < 12;
 
                         return (
                           <button
                             key={time}
                             type="button"
                             className={`checkout-time-slot ${pickupTime === time ? "selected" : ""}`}
-                            disabled={isPast}
+                            disabled={isPast || isClosed}
                             onClick={() => setPickupTime(time)}
                           >
                             {time}
@@ -172,8 +224,14 @@ function Checkout() {
             <>
               <p>Pay at pickup</p>
 
-              <button type="button" disabled>
-                Place order
+              {error && <p>{error}</p>}
+
+              <button
+                type="button"
+                disabled={cartItems.length === 0 || isSubmitting}
+                onClick={placeOrder}
+              >
+                {isSubmitting ? "Placing order..." : "Place order"}
               </button>
             </>
           )}

@@ -22,8 +22,6 @@ function OrderConfirmation() {
   return (
     <main className="order-confirmation">
       <div className="confirmation-content">
-        <div className="confirmation-icon">✓</div>
-
         <h1>Order confirmed!</h1>
         <p>Thank you for your order!</p>
         <p>Your order has been received by Lazy Pom Cafe.</p>
@@ -49,7 +47,7 @@ function OrderConfirmation() {
 
           <div className="confirmation-total">
             <strong>Total</strong>
-            <strong>{totalPrice.toFixed(2)} €</strong>
+            <strong>{Number(totalPrice).toFixed(2)} €</strong>
           </div>
 
           <p>Payment method: Pay at pickup</p>

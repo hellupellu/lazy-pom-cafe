@@ -73,9 +73,6 @@ const AdminLogin = () => {
         <button type="submit" className="admin-login-button">
           Log in
         </button>
-        <p className="admin-login-hint">
-          Demo login: admin@lazypom.fi / admin123
-        </p>
       </form>
     </section>
   );

@@ -1,0 +1,80 @@
+.location {
+  padding: 50px 5% 60px;
+  background-color: #f6ebdd;
+  text-align: center;
+}
+
+.location h2 {
+  font-size: 32px;
+  color: #514437;
+  margin: 0 0 30px;
+}
+
+.location-container {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+  align-items: stretch;
+}
+
+.location-info {
+  padding: 25px 25px 25px 40px;
+  background-color: #e8d8c5;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.location-info h3 {
+  color: #514437;
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+
+.location-info h3:not(:first-child) {
+  margin-top: 30px;
+}
+
+.location-info p {
+  color: #756d65;
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.location-map {
+  height: 420px;
+  border-radius: 30px;
+  overflow: hidden;
+  height: auto;
+  overflow: hidden;
+  align-self: stretch;
+}
+
+.location-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 650px) {
+  .location {
+    padding: 35px 20px 45px;
+  }
+
+  .location h2 {
+    font-size: 28px;
+  }
+
+  .location-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .location-map {
+    height: 420px;
+  }
+}

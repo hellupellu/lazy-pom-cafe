@@ -1,0 +1,100 @@
+import {
+  listAllProducts,
+  findProductById,
+  addProduct,
+  modifyProduct,
+  removeProduct,
+} from "../models/product-model.js";
+
+const handleDatabaseError = (error, next) => {
+  if (error.code === "ER_NO_REFERENCED_ROW_2") {
+    error.status = 400;
+    error.message = "Unknown allergen ID.";
+  }
+  if (error.code === "ER_ROW_IS_REFERENCED_2") {
+    error.status = 409;
+    error.message = "Cannot delete product with existing orders.";
+  }
+  next(error);
+};
+
+const getProducts = async (req, res, next) => {
+  try {
+    res.json(await listAllProducts());
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getProductById = async (req, res, next) => {
+  try {
+    const product = await findProductById(req.params.id);
+    if (!product) {
+      const error = new Error("Product not found");
+      error.status = 404;
+      return next(error);
+    }
+    res.json(product);
+  } catch (error) {
+    next(error);
+  }
+};
+
+const postProductImage = (req, res, next) => {
+  if (!req.file) {
+    const error = new Error("Please select an image.");
+    error.status = 400;
+    return next(error);
+  }
+
+  res.status(201).json({
+    message: "Image uploaded.",
+    image_url: `/api/v1/uploads/${req.file.filename}`,
+  });
+};
+
+const postProduct = async (req, res, next) => {
+  try {
+    const result = await addProduct(req.body);
+    res.status(201).json({ message: "New product added.", ...result });
+  } catch (error) {
+    handleDatabaseError(error, next);
+  }
+};
+
+const putProduct = async (req, res, next) => {
+  try {
+    const result = await modifyProduct(req.params.id, req.body);
+    if (!result) {
+      const error = new Error("Product not found");
+      error.status = 404;
+      return next(error);
+    }
+    res.json({ message: "Product updated." });
+  } catch (error) {
+    handleDatabaseError(error, next);
+  }
+};
+
+const deleteProduct = async (req, res, next) => {
+  try {
+    const result = await removeProduct(req.params.id);
+    if (!result) {
+      const error = new Error("Product not found");
+      error.status = 404;
+      return next(error);
+    }
+    res.json({ message: "Product deleted." });
+  } catch (error) {
+    handleDatabaseError(error, next);
+  }
+};
+
+export {
+  getProducts,
+  getProductById,
+  postProduct,
+  putProduct,
+  deleteProduct,
+  postProductImage,
+};

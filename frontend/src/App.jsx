@@ -1,5 +1,8 @@
 import { Routes, Route } from "react-router";
+
 import Navbar from "./components/Navbar";
+import AdminGuard from "./components/AdminGuard";
+
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
@@ -9,23 +12,123 @@ import Register from "./pages/Register";
 import Shop from "./pages/Shop";
 import Product from "./pages/Product";
 import OrderConfirmation from "./pages/OrderConfirmation";
+
+import Admin from "./pages/Admin";
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminProducts from "./pages/AdminProducts";
+import AdminOrders from "./pages/AdminOrders";
+import AdminSpecials from "./pages/AdminSpecials";
+
 import { CartProvider } from "./contexts/CartContext";
+
+const PublicLayout = ({ children }) => (
+  <>
+    <Navbar />
+    {children}
+  </>
+);
 
 function App() {
   return (
     <CartProvider>
-      <Navbar />
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/shop" element={<Shop />} />
-        <Route path="/product" element={<Product />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/checkout" element={<Checkout />} />
-        <Route path="/order-confirmation" element={<OrderConfirmation />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/admin" element={<h1>Admin</h1>} />
+        <Route
+          path="/"
+          element={
+            <PublicLayout>
+              <Home />
+            </PublicLayout>
+          }
+        />
+
+        <Route
+          path="/shop"
+          element={
+            <PublicLayout>
+              <Shop />
+            </PublicLayout>
+          }
+        />
+
+        <Route
+          path="/product"
+          element={
+            <PublicLayout>
+              <Product />
+            </PublicLayout>
+          }
+        />
+
+        <Route
+          path="/cart"
+          element={
+            <PublicLayout>
+              <Cart />
+            </PublicLayout>
+          }
+        />
+
+        <Route
+          path="/checkout"
+          element={
+            <PublicLayout>
+              <Checkout />
+            </PublicLayout>
+          }
+        />
+
+        <Route
+          path="/order-confirmation"
+          element={
+            <PublicLayout>
+              <OrderConfirmation />
+            </PublicLayout>
+          }
+        />
+
+        <Route
+          path="/login"
+          element={
+            <PublicLayout>
+              <Login />
+            </PublicLayout>
+          }
+        />
+
+        <Route
+          path="/register"
+          element={
+            <PublicLayout>
+              <Register />
+            </PublicLayout>
+          }
+        />
+
+        <Route
+          path="/profile"
+          element={
+            <PublicLayout>
+              <Profile />
+            </PublicLayout>
+          }
+        />
+
+        <Route path="/admin/login" element={<AdminLogin />} />
+
+        <Route
+          path="/admin"
+          element={
+            <AdminGuard>
+              <Admin />
+            </AdminGuard>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="products" element={<AdminProducts />} />
+          <Route path="orders" element={<AdminOrders />} />
+          <Route path="specials" element={<AdminSpecials />} />
+        </Route>
       </Routes>
     </CartProvider>
   );

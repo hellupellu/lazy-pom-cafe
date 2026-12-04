@@ -1,0 +1,157 @@
+.gallery {
+  padding: 0 5% 60px;
+  background-color: #f6ebdd;
+  text-align: center;
+}
+
+.gallery h2 {
+  font-size: 32px;
+  color: #514437;
+  margin: 0 0 10px;
+}
+
+.gallery-subtitle {
+  font-size: 16px;
+  color: #756d65;
+  margin: 0 0 30px;
+}
+
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gallery-container img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 30px;
+  display: block;
+}
+/* Galleriakuvien napit */
+.gallery-container button {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.gallery-container button img {
+  transition: transform 0.3s ease;
+}
+
+.gallery-container button:hover img {
+  transform: scale(1.05);
+}
+
+/* Popupin tumma tausta */
+.image-popup {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* Popupin sisältö */
+.popup-content {
+  position: relative;
+  max-width: 800px;
+  max-height: 90vh;
+}
+
+/* Suuri kuva */
+.popup-content img {
+  width: auto;
+  height: auto;
+  max-width: 90vw;
+  max-height: 85vh;
+  aspect-ratio: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 30px;
+}
+
+/* Sulkemisrasti */
+.popup-close {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background-color: #f6ebdd;
+  color: #514437;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-invitation {
+  max-width: 700px;
+  margin: 30px auto 0;
+  padding: 5px 30px;
+  background-color: #e8d8c5;
+  border-radius: 20px;
+}
+
+.gallery-invitation h4 {
+  font-size: 17px;
+  color: #514437;
+  margin: 10px 0 12px;
+}
+
+.gallery-invitation p {
+  font-size: 15px;
+  color: #756d65;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.gallery-invitation span {
+  font-size: 14px;
+  color: #75604c;
+  font-style: italic;
+}
+
+@media (max-width: 650px) {
+  .gallery-invitation {
+    padding: 5px 30px;
+    margin-top: 30px;
+  }
+
+  .gallery-invitation h4 {
+    font-size: 17px;
+  }
+
+  .gallery-invitation p {
+    font-size: 14px;
+  }
+  .gallery {
+    padding: 35px 20px 45px;
+  }
+
+  .gallery h2 {
+    font-size: 28px;
+  }
+
+  .gallery-subtitle {
+    font-size: 14px;
+  }
+
+  .gallery-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}

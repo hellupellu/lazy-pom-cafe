@@ -1,4 +1,8 @@
-@import url("https://fonts.google.com/share?selection.family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700");
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
 
 :root {
   font-family: "Google Sans", Arial, sans-serif;
@@ -9,12 +13,19 @@
   -webkit-font-smoothing: antialiased;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+html,
 body {
   margin: 0;
+  width: 100%;
   min-width: 320px;
   min-height: 100vh;
 }
 
 #root {
+  width: 100%;
   min-height: 100vh;
 }

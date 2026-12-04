@@ -1,0 +1,67 @@
+.profile {
+  max-width: 700px;
+  min-height: 70vh;
+  margin: 60px auto;
+  padding: 20px;
+  color: #514437;
+}
+
+.profile h1 {
+  font-size: 36px;
+  margin-bottom: 40px;
+}
+
+.profile-details {
+  background-color: #fffaf4;
+  border: 1px solid #d6c3ad;
+  padding: 30px;
+}
+
+.profile-details h2 {
+  font-size: 24px;
+  margin: 0 0 25px;
+}
+
+.profile-details p {
+  margin-bottom: 20px;
+}
+
+.profile-details button {
+  background-color: #514437;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.profile a {
+  color: #514437;
+}
+
+.profile-details label {
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.profile-details input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d6c3ad;
+  background-color: white;
+  color: #514437;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.profile-details button + button {
+  margin-left: 15px;
+  background-color: transparent;
+  color: #514437;
+  border: 1px solid #514437;
+}
+
+.profile-error {
+  color: #b3261e;
+}

@@ -1,22 +1,33 @@
 import { Routes, Route } from "react-router";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import Login from "./pages/Login";
+import Profile from "./pages/Profile";
+import Register from "./pages/Register";
+import Shop from "./pages/Shop";
+import Product from "./pages/Product";
+import OrderConfirmation from "./pages/OrderConfirmation";
+import { CartProvider } from "./contexts/CartContext";
 
-// Shop, Cart, Login, Register ja Admin sisältää väliaikaista tekstiä.
-// Ne korvataan myöhemmin oikeilla komponenteilla.
 function App() {
   return (
-    <>
+    <CartProvider>
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/shop" element={<h1>Shop</h1>} />
-        <Route path="/cart" element={<h1>Cart</h1>} />
-        <Route path="/login" element={<h1>Login</h1>} />
-        <Route path="/register" element={<h1>Register</h1>} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/product" element={<Product />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order-confirmation" element={<OrderConfirmation />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/admin" element={<h1>Admin</h1>} />
       </Routes>
-    </>
+    </CartProvider>
   );
 }
 

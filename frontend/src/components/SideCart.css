@@ -1,0 +1,165 @@
+.sidecart-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+  z-index: 1001;
+}
+
+.sidecart-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sidecart {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 480px;
+  max-width: 100%;
+  height: 100vh;
+  background-color: #fffaf4;
+  color: #514437;
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+.sidecart.open {
+  transform: translateX(0);
+}
+
+.sidecart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 30px;
+  border-bottom: 1px solid #d6c3ad;
+}
+
+.sidecart-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.sidecart-header button {
+  background: none;
+  border: none;
+  color: #514437;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.sidecart-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px 30px;
+}
+
+.sidecart-item {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 25px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #d6c3ad;
+}
+
+.sidecart-item img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+}
+
+.sidecart-item-info {
+  flex: 1;
+}
+
+.sidecart-item-info h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.sidecart-quantity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.sidecart-quantity button {
+  background: none;
+  border: 1px solid #d6c3ad;
+  color: #514437;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.sidecart-remove {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #514437;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sidecart-item-info p {
+  margin: 12px 0 0;
+  font-weight: bold;
+}
+
+.sidecart-pickup {
+  background-color: #f0e9dd;
+  padding: 20px;
+}
+
+.sidecart-pickup h3 {
+  margin-top: 0;
+}
+
+.sidecart-footer {
+  padding: 25px 30px;
+  border-top: 1px solid #d6c3ad;
+}
+
+.sidecart-total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.sidecart-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidecart-buttons a {
+  display: block;
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+  background-color: #514437;
+  color: white;
+}
+
+.sidecart-buttons a:first-child {
+  background-color: transparent;
+  color: #514437;
+  border: 1px solid #514437;
+}
+
+@media (max-width: 650px) {
+  .sidecart-header,
+  .sidecart-content,
+  .sidecart-footer {
+    padding: 20px;
+  }
+}

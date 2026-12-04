@@ -1,0 +1,156 @@
+.checkout {
+  width: 100%;
+  margin: 0;
+  padding: 50px 20px 90px;
+  background-color: white;
+  color: #514437;
+  box-sizing: border-box;
+}
+
+.checkout h1 {
+  max-width: 1200px;
+  margin: 0 auto 50px;
+  font-size: 36px;
+  text-align: left;
+}
+
+.checkout-content {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pickup-details,
+.order-summary {
+  background: none;
+  padding: 0;
+}
+
+.pickup-details label {
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.pickup-details input {
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #d6c3ad;
+  font: inherit;
+}
+
+.pickup-details h2 {
+  font-size: 30px;
+  margin: 0 0 25px;
+}
+
+.pickup-details h2:not(:first-child) {
+  margin-top: 40px;
+}
+
+.order-summary h2 {
+  font-size: 30px;
+  margin: 0 0 25px;
+}
+
+.checkout-pickup-box {
+  background-color: #f0e9dd;
+  padding: 25px;
+}
+
+.checkout-pickup-box p {
+  margin-top: 0;
+}
+
+.checkout-inactive {
+  color: #87919a;
+}
+
+.order-summary h3 {
+  border-top: 1px solid #d6c3ad;
+  padding-top: 20px;
+}
+
+.pickup-details button {
+  background-color: #514437;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.checkout-time-slots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.pickup-details .checkout-time-slot {
+  background-color: white;
+  color: #514437;
+  border: 1px solid #d6c3ad;
+  border-radius: 0;
+  padding: 15px;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pickup-details .checkout-time-slot:hover:not(:disabled) {
+  background-color: #f0e9dd;
+}
+
+.pickup-details .checkout-time-slot.selected {
+  background-color: #514437;
+  color: white;
+}
+
+.pickup-details .checkout-time-slot:disabled {
+  background-color: #f5f5f5;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .checkout-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checkout-inactive {
+  color: #87919a;
+}
+
+.checkout-pickup-box {
+  background-color: #f0e9dd;
+  padding: 25px;
+}
+
+.checkout-pickup-box p {
+  margin-top: 0;
+}
+
+.pickup-details .checkout-continue {
+  display: block;
+  width: 100%;
+  padding: 18px;
+}
+
+.pickup-details button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkout-saved {
+  padding: 15px 0;
+}
+
+.checkout-saved p {
+  margin: 5px 0;
+}

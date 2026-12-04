@@ -1,1 +1,91 @@
-// Helena - Kirjautuminen
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import "./Login.css";
+
+function Login() {
+  const navigate = useNavigate();
+
+  const [inputs, setInputs] = useState({
+    email: "",
+    password: "",
+  });
+
+  const [error, setError] = useState("");
+
+  const handleChange = (event) => {
+    setInputs({
+      ...inputs,
+      [event.target.name]: event.target.value,
+    });
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError("");
+
+    try {
+      const response = await fetch("/api/v1/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(inputs),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Login failed");
+      }
+
+      if (data.user.role !== "customer") {
+        throw new Error("Please use the admin login page");
+      }
+
+      localStorage.setItem("customerToken", data.token);
+
+      navigate("/shop");
+    } catch (error) {
+      setError(error.message);
+    }
+  };
+
+  return (
+    <main className="login">
+      <h1>Log in</h1>
+      <p>Welcome back to Lazy Pom Cafe!</p>
+
+      <form className="login-form" onSubmit={handleSubmit}>
+        <label>Email</label>
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your email"
+          value={inputs.email}
+          onChange={handleChange}
+          required
+        />
+
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          placeholder="Enter your password"
+          value={inputs.password}
+          onChange={handleChange}
+          required
+        />
+
+        {error && <p className="login-error">{error}</p>}
+
+        <button type="submit">Log in</button>
+
+        <p>
+          Don't have an account? <Link to="/register">Sign up</Link>
+        </p>
+      </form>
+    </main>
+  );
+}
+
+export default Login;

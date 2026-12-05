@@ -16,7 +16,6 @@ import OrderConfirmation from "./pages/OrderConfirmation";
 import Footer from "./components/Footer";
 
 import Admin from "./pages/Admin";
-import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminProducts from "./pages/AdminProducts";
 import AdminOrders from "./pages/AdminOrders";
@@ -128,8 +127,6 @@ function App() {
             </PublicLayout>
           }
         />
-
-        <Route path="/admin/login" element={<AdminLogin />} />
 
         <Route
           path="/admin"

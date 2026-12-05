@@ -38,13 +38,15 @@ function Login() {
         throw new Error(data.message || "Login failed");
       }
 
-      if (data.user.role !== "customer") {
-        throw new Error("Please use the admin login page");
+      if (data.user.role === "admin") {
+        localStorage.setItem("adminToken", data.token);
+        navigate("/admin");
+      } else if (data.user.role === "customer") {
+        localStorage.setItem("customerToken", data.token);
+        navigate("/shop");
+      } else {
+        throw new Error("Unknown user role");
       }
-
-      localStorage.setItem("customerToken", data.token);
-
-      navigate("/shop");
     } catch (error) {
       setError(error.message);
     }

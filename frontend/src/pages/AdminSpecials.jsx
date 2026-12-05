@@ -13,7 +13,9 @@ const AdminSpecials = () => {
       <h2>Weekly specials</h2>
       <p className="admin-description">
         To add or remove a special, change the menu type of a product in{" "}
-        <Link to="/admin/products">Products</Link>.
+        <Link to="/admin/products" className="admin-add-link">
+          Add product
+        </Link>
       </p>
 
       {error && <p className="admin-message error">{error}</p>}

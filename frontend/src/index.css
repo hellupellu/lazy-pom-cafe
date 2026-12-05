@@ -29,3 +29,19 @@ body {
   width: 100%;
   min-height: 100vh;
 }
+
+#menu,
+#gallery,
+#contact,
+#location {
+  scroll-margin-top: 115px;
+}
+
+@media (max-width: 600px) {
+  #menu,
+  #gallery,
+  #contact,
+  #location {
+    scroll-margin-top: 125px;
+  }
+}

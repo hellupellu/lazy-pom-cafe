@@ -43,7 +43,7 @@ function Login() {
         navigate("/admin");
       } else if (data.user.role === "customer") {
         localStorage.setItem("customerToken", data.token);
-        navigate("/shop");
+        navigate("/");
       } else {
         throw new Error("Unknown user role");
       }

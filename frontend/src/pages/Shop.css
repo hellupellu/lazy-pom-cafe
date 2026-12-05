@@ -1,8 +1,16 @@
 .shop-page {
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
   padding: 30px 20px 70px;
+  box-sizing: border-box;
   background-color: #f6ebdd;
+}
+
+.shop-page > * {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .shop-banner {

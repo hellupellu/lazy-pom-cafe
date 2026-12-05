@@ -62,7 +62,7 @@ function Menu() {
   };
 
   return (
-    <section className="menu-page" id="menu">
+    <section className="menu-page">
       <h2 className="menu-title">Our Menu</h2>
 
       <div className="menu-switch">

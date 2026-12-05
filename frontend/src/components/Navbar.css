@@ -1,7 +1,7 @@
 .navbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   padding: 15px 75px;
   background-color: #e8d8c5;
   position: fixed;
@@ -12,15 +12,30 @@
   transition: padding 0.2s ease;
 }
 
-.navbar-placeholder {
-  height: 151px;
+.navbar-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-self: center;
 }
 
 .navbar-left,
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: 22px;
+}
+
+.navbar-left {
+  justify-self: start;
+}
+
+.navbar-right {
+  justify-self: end;
+}
+
+.navbar-placeholder {
+  height: 151px;
 }
 
 .navbar-logo img {
@@ -86,42 +101,14 @@
   width: 65px;
 }
 
-/* Responsiivisuus pienemmille näytöille */
 @media (max-width: 1100px) {
   .navbar,
   .navbar.navbar-scrolled {
-    background-color: #e8d8c5;
-    padding: 15px 25px;
-  }
-
-  .navbar-left,
-  .navbar-right {
-    gap: 15px;
-  }
-
-  .navbar-logo img {
-    width: 80px;
-  }
-
-  .underline {
-    font-size: 13px;
-  }
-
-  .login-button {
-    padding: 11px 15px;
-    font-size: 13px;
-  }
-}
-
-/* iPhone ja muut pienet näytöt */
-@media (max-width: 600px) {
-  .navbar,
-  .navbar.navbar-scrolled {
-    background-color: #e8d8c5;
-    padding: 10px 15px;
+    display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
+    padding: 12px 20px;
   }
 
   .navbar-logo {
@@ -137,16 +124,46 @@
 
   .navbar-left,
   .navbar-right {
-    gap: 12px;
+    gap: 15px;
   }
 
   .underline {
-    font-size: 11px;
-    letter-spacing: 0.5px;
+    font-size: 13px;
   }
 
   .login-button {
-    font-size: 11px;
-    padding: 11px 14px;
+    padding: 11px 15px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar,
+  .navbar.navbar-scrolled {
+    padding: 10px 10px;
+    gap: 10px;
+  }
+
+  .navbar-logo img {
+    width: 65px;
+  }
+
+  .navbar-left,
+  .navbar-right {
+    gap: 10px;
+  }
+
+  .underline {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .login-button {
+    font-size: 10px;
+    padding: 9px 11px;
+  }
+
+  .navbar-placeholder {
+    height: 140px;
   }
 }

@@ -37,7 +37,7 @@
 .admin-link {
   display: block;
   padding: 12px 17px;
-  border-radius: 5px;
+  border-radius: 25px;
   background-color: rgb(243, 231, 217);
   color: rgb(59, 36, 19);
   text-decoration: none;
@@ -123,7 +123,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 25px;
-  border-radius: 5px;
+  border-radius: 25px;
   background-color: rgb(243, 231, 217);
   color: rgb(59, 36, 19);
   text-decoration: none;
@@ -152,7 +152,7 @@
 .admin-panel {
   margin-bottom: 30px;
   padding: 25px;
-  border-radius: 5px;
+  border-radius: 25px;
   background-color: rgb(243, 231, 217);
 }
 
@@ -163,7 +163,7 @@
 }
 
 .admin-description {
-  margin: 0;
+  margin: 0 0 30px;
   line-height: 1.6;
   color: rgba(81, 68, 55, 0.8);
 }
@@ -214,7 +214,7 @@
   color: white;
   border: none;
   padding: 10px 17px;
-  border-radius: 5px;
+  border-radius: 25px;
   font-family: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -229,12 +229,12 @@
 }
 
 .admin-button.secondary {
-  background-color: rgb(203, 182, 142);
-  color: rgb(94, 62, 39);
+  background-color: rgb(94, 62, 39);
+  color: white;
 }
 
 .admin-button.secondary:hover {
-  background-color: rgb(216, 197, 160);
+  background-color: rgb(125, 88, 62);
 }
 
 @media (max-width: 900px) {
@@ -252,8 +252,13 @@
   }
 
   .admin-header {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .admin-user {
+    margin-left: auto;
   }
 }
 .admin-form {
@@ -387,6 +392,18 @@
   border: 1px solid rgb(203, 182, 142);
 }
 
+.admin-add-link {
+  color: rgb(94, 62, 39);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.admin-add-link:hover {
+  color: rgb(125, 88, 62);
+  text-decoration: underline;
+}
+
 @media (max-width: 600px) {
   .admin {
     padding: 25px 16px 40px;
@@ -414,6 +431,7 @@
     padding: 10px 12px;
     font-size: 12px;
     letter-spacing: 0.7px;
+    border-radius: 25px;
   }
 
   .admin-main {
@@ -431,11 +449,10 @@
   }
 
   .admin-user {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 8px;
-    font-size: 14px;
+    font-size: 13px;
   }
-
   .admin-cards {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -465,7 +482,9 @@
   }
 
   .admin-description {
-    font-size: 14px;
+    margin: 0 0 30px;
+    line-height: 1.6;
+    color: rgba(81, 68, 55, 0.8);
   }
 
   .admin-table-wrap {
@@ -607,7 +626,7 @@
 .admin-filter {
   padding: 8px 14px;
   border: 1px solid rgb(203, 182, 142);
-  border-radius: 5px;
+  border-radius: 25px;
   background: transparent;
   color: rgb(59, 36, 19);
   font: inherit;
@@ -633,7 +652,7 @@
 .admin-status {
   padding: 6px 8px;
   border: 1px solid rgb(203, 182, 142);
-  border-radius: 5px;
+  border-radius: 25px;
   font: inherit;
   color: rgb(59, 36, 19);
   background: #fff;

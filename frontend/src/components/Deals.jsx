@@ -16,7 +16,7 @@ function Deals() {
   );
 
   return (
-    <section className="deals">
+    <section id="menu" className="deals">
       <h2>Daily Pawsome deals</h2>
 
       {loading && <p>Loading deals...</p>}

@@ -166,9 +166,16 @@ function Profile() {
             </form>
           ) : (
             <>
-              <p>Name: {user.name}</p>
-              <p>Email: {user.email}</p>
-              <p>Phone number: {user.phone_number || "Not added"}</p>
+              <p>
+                <strong>Name:</strong> {user.name}
+              </p>
+              <p>
+                <strong>Email:</strong> {user.email}
+              </p>
+              <p>
+                <strong>Phone number:</strong>{" "}
+                {user.phone_number || "Not added"}
+              </p>
 
               <button onClick={handleEdit}>Edit profile</button>
               <button onClick={handleLogout}>Log out</button>

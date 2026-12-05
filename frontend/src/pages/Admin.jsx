@@ -8,7 +8,7 @@ const Admin = () => {
 
   const handleLogout = () => {
     logoutAdmin();
-    navigate("/admin/login");
+    navigate("/");
   };
 
   return (
@@ -36,6 +36,9 @@ const Admin = () => {
         <NavLink to="/admin/specials" className="admin-link">
           Weekly specials
         </NavLink>
+        <Link to="/" className="admin-link admin-home-link">
+          Back to homepage
+        </Link>
       </aside>
 
       <main className="admin-main">

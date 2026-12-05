@@ -2,7 +2,7 @@ import "./WelcomeSection.css";
 
 function WelcomeSection() {
   return (
-    <section className="hero">
+    <section id="welcome" className="hero">
       <div className="hero-content">
         <h1>Welcome to Lazy Pom</h1>
         <p>A little bite for you. A little bite for them.</p>

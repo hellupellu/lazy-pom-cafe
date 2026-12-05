@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router";
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router";
 
 import Navbar from "./components/Navbar";
 import AdminGuard from "./components/AdminGuard";
@@ -23,6 +24,16 @@ import AdminSpecials from "./pages/AdminSpecials";
 
 import { CartProvider } from "./contexts/CartContext";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 const PublicLayout = ({ children }) => (
   <>
     <Navbar />
@@ -34,6 +45,8 @@ const PublicLayout = ({ children }) => (
 function App() {
   return (
     <CartProvider>
+      <ScrollToTop />
+
       <Routes>
         <Route
           path="/"

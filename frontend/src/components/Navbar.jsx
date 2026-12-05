@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 import "./Navbar.css";
 
 const logo = "/lazypomlogo.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  useLocation();
+  const isAdmin = !!localStorage.getItem("adminToken");
   const isLoggedIn = !!localStorage.getItem("customerToken");
 
   useEffect(() => {
@@ -27,20 +27,36 @@ const Navbar = () => {
 
       <header className={isScrolled ? "navbar navbar-scrolled" : "navbar"}>
         <nav className="navbar-left">
-          <Link to="/" className="underline">
+          <Link
+            to="/"
+            className="underline"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             Home
           </Link>
 
-          <a href="#gallery" className="underline">
+          <a href="/#menu" className="underline">
+            Menu
+          </a>
+
+          <a href="/#gallery" className="underline">
             Gallery
           </a>
 
-          <a href="#contact" className="underline">
+          <a href="/#contact" className="underline">
             Contact
+          </a>
+
+          <a href="/#location" className="underline">
+            Location
           </a>
         </nav>
 
-        <Link to="/" className="navbar-logo">
+        <Link
+          to="/"
+          className="navbar-logo"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
           <img src={logo} alt="Lazy Pom Cafe logo"></img>
         </Link>
 
@@ -53,7 +69,11 @@ const Navbar = () => {
             View cart
           </Link>
 
-          {isLoggedIn ? (
+          {isAdmin ? (
+            <Link to="/admin" className="login-button">
+              ADMIN
+            </Link>
+          ) : isLoggedIn ? (
             <Link to="/profile" className="login-button">
               My Profile
             </Link>

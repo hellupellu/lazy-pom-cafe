@@ -1,15 +1,27 @@
 .register {
-  max-width: 500px;
-  margin: 60px auto;
-  padding: 20px;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 151px);
+  margin: 0;
+  padding: 60px 20px;
+  box-sizing: border-box;
   text-align: center;
+  background-color: #f6ebdd;
+  color: #514437;
+}
+
+.register > p {
+  color: #756d65;
 }
 
 .register-form {
-  margin-top: 30px;
+  width: 100%;
+  max-width: 500px;
+  margin: 30px auto 0;
   padding: 30px;
+  box-sizing: border-box;
   background-color: #fffaf4;
-  border-radius: 10px;
+  border-radius: 20px;
   text-align: left;
 }
 
@@ -34,11 +46,17 @@
   margin-top: 25px;
   padding: 14px;
   border: none;
-  border-radius: 6px;
+  border-radius: 25px;
   background-color: #514437;
   color: white;
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.register-form button:hover {
+  background-color: #75604c;
 }
 
 .register-form p {
@@ -48,4 +66,83 @@
 
 .register-form a {
   color: #514437;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-form a:hover {
+  text-decoration: underline;
+}
+
+.register-error {
+  color: #b3261e;
+  margin-top: 15px;
+}
+
+@media (max-width: 900px) {
+  .register {
+    padding: 50px 25px;
+  }
+
+  .register-form {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 650px) {
+  .register {
+    padding: 35px 18px 50px;
+  }
+
+  .register h1 {
+    font-size: 28px;
+  }
+
+  .register > p {
+    font-size: 14px;
+  }
+
+  .register-form {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .register-form label {
+    margin-top: 18px;
+    font-size: 14px;
+  }
+
+  .register-form input {
+    padding: 13px;
+    font-size: 16px;
+  }
+
+  .register-form button {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .register-form p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 380px) {
+  .register {
+    padding: 25px 12px 40px;
+  }
+
+  .register h1 {
+    font-size: 25px;
+  }
+
+  .register-form {
+    padding: 18px;
+  }
+
+  .register-form input {
+    padding: 12px;
+  }
 }

@@ -81,7 +81,10 @@ function Login() {
         <button type="submit">Log in</button>
 
         <p>
-          Don't have an account? <Link to="/register">Sign up</Link>
+          Don't have an account?{" "}
+          <Link to="/register" className="login-signup-link">
+            Sign up
+          </Link>
         </p>
       </form>
     </main>

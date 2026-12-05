@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const MENU_TYPES = [
   { value: "regular", label: "Regular" },
@@ -48,6 +48,8 @@ const ProductForm = ({
   const [saving, setSaving] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [preview, setPreview] = useState(product?.image_url ?? "");
+
+  const formRef = useRef(null);
 
   useEffect(() => {
     return () => {
@@ -109,6 +111,13 @@ const ProductForm = ({
         price: Number(inputs.price),
         image_url: imageUrl,
       });
+
+      if (!product) {
+        setInputs({ ...emptyProduct, allergens: [] });
+        setSelectedFile(null);
+        setPreview("");
+        formRef.current?.reset();
+      }
     } catch (err) {
       setError(err.message);
     } finally {
@@ -117,7 +126,7 @@ const ProductForm = ({
   };
 
   return (
-    <form className="admin-form" onSubmit={handleSubmit}>
+    <form ref={formRef} className="admin-form" onSubmit={handleSubmit}>
       <h2>{product ? `Edit product #${product.product_id}` : "Add product"}</h2>
 
       <div className="admin-form-grid">

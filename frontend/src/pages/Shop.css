@@ -143,6 +143,8 @@
   background-color: #e8d8c5;
   padding: 15px;
   border-radius: 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 .shop-product-link {
@@ -167,6 +169,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  margin-top: auto;
 }
 
 .shop-card-bottom button {

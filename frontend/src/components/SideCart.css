@@ -122,8 +122,13 @@
   border: none;
   padding: 0;
   color: #514437;
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
+}
+
+.sidecart-remove:hover {
+  text-decoration: underline;
+  color: #7f6a54;
 }
 
 .sidecart-item-info p {

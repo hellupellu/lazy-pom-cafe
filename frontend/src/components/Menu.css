@@ -1,7 +1,9 @@
 .menu-page {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 35px 5% 60px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 35px max(5%, calc((100% - 1100px) / 2)) 60px;
+  background-color: #f6ebdd;
 }
 
 .menu-title {
@@ -135,6 +137,7 @@
 @media (max-width: 650px) {
   .menu-page {
     padding: 25px 20px 40px;
+    background-color: #f6ebdd;
   }
 
   .menu-title {

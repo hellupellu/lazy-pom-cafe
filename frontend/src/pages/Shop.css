@@ -2,12 +2,15 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 30px 20px 70px;
+  background-color: #f6ebdd;
 }
 
 .shop-banner {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background-color: #fffaf4;
+  background-color: #e8d8c5;
+  border-radius: 30px;
+  overflow: hidden;
 }
 
 .shop-banner-text {
@@ -15,6 +18,12 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.shop-banner p {
+  color: #756d65;
+  line-height: 1.5;
+  margin: 0;
 }
 
 .shop-banner h1 {
@@ -26,6 +35,8 @@
   width: 100%;
   height: 320px;
   object-fit: cover;
+  display: block;
+  border-radius: 0;
 }
 
 .shop-info {
@@ -33,6 +44,12 @@
   grid-template-columns: 1fr 1fr;
   gap: 40px;
   padding: 45px 0;
+}
+
+.shop-info p {
+  margin: 0;
+  line-height: 1.5;
+  color: #756d65;
 }
 
 .shop-info h2 {
@@ -82,22 +99,29 @@
 
 .shop-categories {
   display: flex;
-  gap: 10px;
-  margin-bottom: 25px;
+  justify-content: center;
+  width: fit-content;
+  gap: 0;
+  margin: 0 auto 25px;
+  padding: 4px;
+  background-color: #e8d8c5;
+  border-radius: 30px;
 }
 
 .shop-categories button {
-  padding: 14px 25px;
-  background-color: #fffaf4;
-  border: 1px solid #d6c3ad;
+  border: none;
+  background: transparent;
   color: #514437;
-  font: inherit;
+  padding: 9px 22px;
+  border-radius: 25px;
+  font-family: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .shop-categories button.active {
   background-color: #514437;
-  color: white;
+  color: #f6ebdd;
 }
 
 .shop-grid {
@@ -108,9 +132,9 @@
 }
 
 .shop-card {
-  background-color: #fffaf4;
+  background-color: #e8d8c5;
   padding: 15px;
-  border: 1px solid #d6c3ad;
+  border-radius: 20px;
 }
 
 .shop-product-link {
@@ -122,6 +146,7 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  border-radius: 14px;
 }
 
 .shop-card h3 {
@@ -139,10 +164,16 @@
 .shop-card-bottom button {
   padding: 10px;
   background-color: #514437;
-  color: white;
+  color: #fffaf4;
   border: none;
-  border-radius: 5px;
+  border-radius: 20px;
+  font-family: inherit;
   cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.shop-card-bottom button:hover {
+  background-color: #75604c;
 }
 
 .shop-notifications {
@@ -167,6 +198,7 @@
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
   pointer-events: auto;
   animation: toastFade 4s ease forwards;
+  border-radius: 20px;
 }
 
 .shop-message-text {
@@ -187,6 +219,21 @@
   color: #42644b;
   font-size: 24px;
   cursor: pointer;
+}
+
+.shop-message button:hover {
+  color: #6f9579;
+}
+
+.shop-card-extra {
+  margin: 8px 0;
+  color: #81776d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.shop-card-extra strong {
+  color: #514437;
 }
 
 @keyframes toastFade {
@@ -233,4 +280,151 @@
   text-decoration: underline;
   white-space: nowrap;
   padding: 0;
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+  .shop-page {
+    padding: 20px 15px 45px;
+  }
+
+  .shop-banner {
+    border-radius: 22px;
+  }
+
+  .shop-banner-text {
+    padding: 25px 20px;
+  }
+
+  .shop-banner h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+
+  .shop-banner p {
+    font-size: 14px;
+  }
+
+  .shop-banner img {
+    height: 220px;
+  }
+
+  .shop-info {
+    padding: 30px 0;
+    gap: 25px;
+  }
+
+  .shop-info h2 {
+    font-size: 24px;
+  }
+
+  .shop-info p {
+    font-size: 14px;
+  }
+
+  .shop-info-panel button {
+    min-height: 70px;
+    font-size: 14px;
+  }
+
+  .shop-info-details-inner p {
+    font-size: 13px;
+  }
+
+  .shop-categories button {
+    padding: 9px 17px;
+    font-size: 13px;
+  }
+
+  .shop-grid {
+    gap: 15px;
+  }
+
+  .shop-card {
+    padding: 12px;
+    border-radius: 17px;
+  }
+
+  .shop-card img {
+    border-radius: 12px;
+  }
+
+  .shop-card h3 {
+    font-size: 15px;
+    margin: 12px 0;
+  }
+
+  .shop-card-extra {
+    font-size: 12px;
+  }
+
+  .shop-card-bottom {
+    flex-wrap: wrap;
+  }
+
+  .shop-card-bottom button {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+
+  .shop-notifications {
+    top: 90px;
+    right: 12px;
+    width: calc(100vw - 24px);
+  }
+
+  .shop-message {
+    padding: 13px;
+    gap: 8px;
+  }
+
+  .shop-message-text {
+    font-size: 13px;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 360px) {
+  .shop-page {
+    padding: 18px 12px 35px;
+  }
+
+  .shop-banner-text {
+    padding: 22px 17px;
+  }
+
+  .shop-banner h1 {
+    font-size: 28px;
+  }
+
+  .shop-banner img {
+    height: 190px;
+  }
+
+  .shop-categories button {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  .shop-card-bottom {
+    gap: 8px;
+  }
+
+  .shop-card-bottom button {
+    font-size: 12px;
+    padding: 9px 11px;
+  }
+
+  .shop-message {
+    padding: 11px;
+    font-size: 12px;
+  }
+
+  .shop-message button {
+    font-size: 20px;
+  }
+
+  .shop-view-cart {
+    font-size: 12px !important;
+  }
 }

@@ -12,6 +12,7 @@ import Register from "./pages/Register";
 import Shop from "./pages/Shop";
 import Product from "./pages/Product";
 import OrderConfirmation from "./pages/OrderConfirmation";
+import Footer from "./components/Footer";
 
 import Admin from "./pages/Admin";
 import AdminLogin from "./pages/AdminLogin";
@@ -26,6 +27,7 @@ const PublicLayout = ({ children }) => (
   <>
     <Navbar />
     {children}
+    <Footer />
   </>
 );
 

@@ -33,6 +33,20 @@ function Product() {
         <div className="product-details">
           <h1>{product.name}</h1>
           <p>{product.description}</p>
+
+          {product.dietary_info && (
+            <p className="product-extra">
+              <strong>Dietary info:</strong> {product.dietary_info}
+            </p>
+          )}
+
+          {product.allergens?.length > 0 && (
+            <p className="product-extra">
+              <strong>Allergens:</strong>{" "}
+              {product.allergens.map((allergen) => allergen.name).join(", ")}
+            </p>
+          )}
+
           <h2>{product.price.toFixed(2)} €</h2>
 
           <div className="product-quantity">
@@ -57,14 +71,6 @@ function Product() {
           <p>
             <Link to="/cart">View cart</Link>
           </p>
-
-          <div className="product-information">
-            <h2>Product information</h2>
-            <p>
-              Ingredients, allergens and dietary information will be added here
-              soon.
-            </p>
-          </div>
         </div>
       </div>
     </main>

@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 15px 75px;
-  background-color: rgb(243, 231, 217);
+  background-color: #e8d8c5;
   position: fixed;
   top: 0;
   left: 0;
@@ -90,6 +90,7 @@
 @media (max-width: 1100px) {
   .navbar,
   .navbar.navbar-scrolled {
+    background-color: #e8d8c5;
     padding: 15px 25px;
   }
 
@@ -116,6 +117,7 @@
 @media (max-width: 600px) {
   .navbar,
   .navbar.navbar-scrolled {
+    background-color: #e8d8c5;
     padding: 10px 15px;
     flex-wrap: wrap;
     justify-content: center;

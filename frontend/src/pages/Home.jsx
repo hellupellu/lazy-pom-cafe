@@ -4,7 +4,6 @@ import Menu from "../components/Menu";
 import Gallery from "../components/Gallery";
 import Contact from "../components/Contact";
 import Location from "../components/Location";
-import Footer from "../components/Footer";
 
 function Home() {
   return (
@@ -15,7 +14,6 @@ function Home() {
       <Gallery />
       <Contact />
       <Location />
-      <Footer />
     </>
   );
 }

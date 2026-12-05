@@ -42,13 +42,16 @@ function Shop() {
           <h1>Our Shop</h1>
           <p>Delicious treats for humans and dogs!</p>
         </div>
-        <img src="/cafe.jpg" alt="Lazy Pom Cafe" />
+        <img src="/mochishop.jpg" alt="Mochi eating ice cream" />
       </section>
 
       <section className="shop-info">
         <div>
-          <h2>Good to know</h2>
-          <p>Find useful information about our products.</p>
+          <h2>Good to know:</h2>
+          <p>
+            Order online and pick up your treats at your selected time. We
+            currently offer pickup only, no delivery!
+          </p>
         </div>
 
         <div className="shop-info-panel">
@@ -59,7 +62,11 @@ function Shop() {
 
           <div className={`shop-info-details ${showInfo ? "open" : ""}`}>
             <div className="shop-info-details-inner">
-              <p>Allergen and dietary information will be added here soon.</p>
+              <p>
+                Each product includes available dietary information and allergen
+                details. Please check the product descriptions carefully before
+                ordering.
+              </p>
             </div>
           </div>
         </div>
@@ -124,6 +131,21 @@ function Shop() {
                 <img src={product.image_url} alt={product.name} />
                 <h3>{product.name}</h3>
               </Link>
+
+              {product.dietary_info && (
+                <p className="shop-card-extra">
+                  <strong>Dietary info:</strong> {product.dietary_info}
+                </p>
+              )}
+
+              {product.allergens?.length > 0 && (
+                <p className="shop-card-extra">
+                  <strong>Allergens:</strong>{" "}
+                  {product.allergens
+                    .map((allergen) => allergen.name)
+                    .join(", ")}
+                </p>
+              )}
 
               <div className="shop-card-bottom">
                 <p>{product.price.toFixed(2)} €</p>

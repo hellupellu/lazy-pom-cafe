@@ -1,47 +1,67 @@
+import { useProducts } from "../hooks/productHooks";
 import "./Deals.css";
 
+const categoryLabels = {
+  food: "Food",
+  drink: "Drink",
+  dog_treat: "Dog treat",
+};
+
 function Deals() {
+  const { products, loading, error } = useProducts();
+
+  // Näytetään vain Adminissa Daily-tyypiksi valitut tuotteet
+  const dailyProducts = products.filter(
+    (product) => product.menu_type === "daily",
+  );
+
   return (
     <section className="deals">
       <h2>Daily Pawsome deals</h2>
 
-      <div className="deals-container">
-        <div className="deal-card">
-          <img src="/food.jpg" alt="Daily food"></img>
+      {loading && <p>Loading deals...</p>}
 
-          <div className="deal-info">
-            <h3>Daily food</h3>
-            <span>5.90€</span>
-          </div>
-          <p>Foccacia bread w jamon serrano</p>
+      {error && <p>Could not load deals: {error}</p>}
+
+      {!loading && !error && dailyProducts.length === 0 && (
+        <p>No daily deals available right now.</p>
+      )}
+
+      {!loading && !error && dailyProducts.length > 0 && (
+        <div className="deals-container">
+          {dailyProducts.map((product) => (
+            <article className="deal-card" key={product.product_id}>
+              {product.image_url && (
+                <img src={product.image_url} alt={product.name} />
+              )}
+
+              <div className="deal-info">
+                <h3>{product.name}</h3>
+                <span>{Number(product.price).toFixed(2)} €</span>
+              </div>
+
+              <span className="deal-category">
+                {categoryLabels[product.category] || product.category}
+              </span>
+
+              {product.description && <p>{product.description}</p>}
+
+              {product.dietary_info && (
+                <p className="deal-extra">
+                  <strong>Dietary info:</strong> {product.dietary_info}
+                </p>
+              )}
+
+              {product.allergens?.length > 0 && (
+                <p className="deal-extra">
+                  <strong>Allergens:</strong>{" "}
+                  {product.allergens.map((a) => a.name).join(", ")}
+                </p>
+              )}
+            </article>
+          ))}
         </div>
-
-        <div className="deal-card">
-          <img src="/drink.jpg" alt="Daily food"></img>
-
-          <div className="deal-info">
-            <h3>Daily drink</h3>
-            <span>3.90€</span>
-          </div>
-          <p>
-            {" "}
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam
-            incidunt rerum porro?
-          </p>
-        </div>
-
-        <div className="deal-card">
-          <img src="dogtreat.jpg" alt="Daily food"></img>
-          <div className="deal-info">
-            <h3>Daily dog treat</h3>
-            <span>1.50€</span>
-          </div>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam
-            incidunt rerum porro?
-          </p>
-        </div>
-      </div>
+      )}
     </section>
   );
 }

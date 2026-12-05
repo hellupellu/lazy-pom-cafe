@@ -1,8 +1,65 @@
 import { useState } from "react";
+import { useProducts } from "../hooks/productHooks";
 import "./Menu.css";
 
 function Menu() {
   const [activeMenu, setActiveMenu] = useState("human");
+
+  const { products, loading, error } = useProducts();
+
+  const foodProducts = products.filter(
+    (product) => product.category === "food",
+  );
+
+  const drinkProducts = products.filter(
+    (product) => product.category === "drink",
+  );
+
+  const dogProducts = products.filter(
+    (product) => product.category === "dog_treat",
+  );
+
+  const renderProducts = (items) => {
+    if (items.length === 0) {
+      return <p>No products available yet.</p>;
+    }
+
+    return items.map((product) => (
+      <article className="menu-item" key={product.product_id}>
+        <div className="menu-item-content">
+          <div className="menu-item-heading">
+            <h3>{product.name}</h3>
+            <span className="menu-item-price">
+              {Number(product.price).toFixed(2)} €
+            </span>
+          </div>
+
+          {product.menu_type === "daily" && (
+            <span className="menu-item-type">Daily</span>
+          )}
+
+          {product.menu_type === "weekly_special" && (
+            <span className="menu-item-type">Weekly special</span>
+          )}
+
+          {product.description && <p>{product.description}</p>}
+
+          {product.dietary_info && (
+            <p className="menu-item-extra">
+              <strong>Dietary info:</strong> {product.dietary_info}
+            </p>
+          )}
+
+          {product.allergens?.length > 0 && (
+            <p className="menu-item-extra">
+              <strong>Allergens:</strong>{" "}
+              {product.allergens.map((allergen) => allergen.name).join(", ")}
+            </p>
+          )}
+        </div>
+      </article>
+    ));
+  };
 
   return (
     <section className="menu-page" id="menu">
@@ -24,43 +81,25 @@ function Menu() {
         </button>
       </div>
 
-      {activeMenu === "human" && (
+      {loading && <p>Loading menu...</p>}
+
+      {error && <p>Could not load menu: {error}</p>}
+
+      {!loading && !error && activeMenu === "human" && (
         <>
           <section className="menu-section">
             <div className="menu-text">
               <h2>Food</h2>
-
-              <div className="menu-item">
-                <h3>Food #1</h3>
-                <p>Our delicious daily food selection.</p>
-              </div>
-
-              <div className="menu-item">
-                <h3>Food #2</h3>
-                <p>Fresh and tasty food made with love.</p>
-              </div>
+              {renderProducts(foodProducts)}
             </div>
 
-            <img
-              className="menu-image"
-              src="/foccaccias.jpg"
-              alt="Cafe breads"
-            />
+            <img className="menu-image" src="/foccaccias.jpg" alt="Cafe food" />
           </section>
 
           <section className="menu-section reverse">
             <div className="menu-text">
               <h2>Drinks</h2>
-
-              <div className="menu-item">
-                <h3>Drink #1</h3>
-                <p>Refreshing drinks for every moment.</p>
-              </div>
-
-              <div className="menu-item">
-                <h3>Drink #2</h3>
-                <p>Enjoy our selection of coffee and other drinks.</p>
-              </div>
+              {renderProducts(drinkProducts)}
             </div>
 
             <img className="menu-image" src="/drinks.jpg" alt="Cafe drinks" />
@@ -68,20 +107,11 @@ function Menu() {
         </>
       )}
 
-      {activeMenu === "dog" && (
+      {!loading && !error && activeMenu === "dog" && (
         <section className="menu-section">
           <div className="menu-text">
             <h2>Treats</h2>
-
-            <div className="menu-item">
-              <h3>Treat #1</h3>
-              <p>A little tasty treat for your furry friend.</p>
-            </div>
-
-            <div className="menu-item">
-              <h3>Treat #2</h3>
-              <p>Something special for your best friend.</p>
-            </div>
+            {renderProducts(dogProducts)}
           </div>
 
           <img className="menu-image" src="/pupcup.jpg" alt="Dog treats" />

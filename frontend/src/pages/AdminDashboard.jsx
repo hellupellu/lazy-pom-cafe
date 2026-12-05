@@ -1,33 +1,80 @@
-// Erza - Admin dashboard (summary cards, numbers come from the database later)
 import { Link } from "react-router";
+import { useOrderCounts, useTopProducts } from "../hooks/orderHooks";
+import { useProducts } from "../hooks/productHooks";
 
 const AdminDashboard = () => {
+  const { products, loading } = useProducts();
+  const counts = useOrderCounts();
+  const { topProducts, loading: topLoading } = useTopProducts(5);
+
   return (
     <>
       <div className="admin-cards">
         <Link to="/admin/orders" className="admin-card">
           <span>Pending Orders</span>
-          <strong>–</strong>
+          <strong>{counts ? counts.new : "–"}</strong>
         </Link>
 
         <Link to="/admin/orders" className="admin-card">
           <span>Ready for Pickup</span>
-          <strong>–</strong>
+          <strong>{counts ? counts.ready : "–"}</strong>
         </Link>
 
         <Link to="/admin/products" className="admin-card">
-          <span>Active Products</span>
-          <strong>–</strong>
+          <span>Products</span>
+          <strong>{loading ? "–" : products.length}</strong>
         </Link>
       </div>
 
-      <div className="admin-panel">
-        <h2>Dashboard Overview</h2>
-        <p className="admin-description">
-          päivittyy sit kun kun saadaan tietokanta ja backend toimimaan, nyt on
-          vaan tyhjä dashboard
-        </p>
-      </div>
+      <section className="admin-panel">
+        <h2>Most ordered products</h2>
+        <p className="admin-description">Cancelled orders are not counted.</p>
+
+        <div className="admin-table-wrap">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Quantity ordered</th>
+                <th>Sales</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topLoading && (
+                <tr>
+                  <td colSpan={5} className="admin-empty">
+                    Loading...
+                  </td>
+                </tr>
+              )}
+              {!topLoading && topProducts.length === 0 && (
+                <tr>
+                  <td colSpan={5} className="admin-empty">
+                    No orders yet.
+                  </td>
+                </tr>
+              )}
+              {topProducts.map((product, index) => (
+                <tr key={product.product_id}>
+                  <td>{index + 1}</td>
+                  <td>
+                    <strong>{product.name}</strong>
+                  </td>
+                  <td>
+                    <span className="admin-badge">
+                      {product.category.replace("_", " ")}
+                    </span>
+                  </td>
+                  <td>{product.total_quantity}</td>
+                  <td>{product.total_sales.toFixed(2)} €</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </>
   );
 };

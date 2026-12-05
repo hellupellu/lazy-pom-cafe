@@ -1,4 +1,10 @@
-import { createOrder } from "../models/order-model.js";
+import {
+  createOrder,
+  listOrders,
+  countOrdersByStatus,
+  changeOrderStatus,
+  listTopProducts,
+} from "../models/order-model.js";
 
 const postOrder = async (req, res, next) => {
   try {
@@ -24,4 +30,49 @@ const postOrder = async (req, res, next) => {
   }
 };
 
-export { postOrder };
+const getOrders = async (req, res, next) => {
+  try {
+    res.json(await listOrders(req.query.status));
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getOrderCounts = async (req, res, next) => {
+  try {
+    res.json(await countOrdersByStatus());
+  } catch (error) {
+    next(error);
+  }
+};
+
+const patchOrderStatus = async (req, res, next) => {
+  try {
+    const result = await changeOrderStatus(req.params.id, req.body.status);
+    if (!result) {
+      const error = new Error("Order not found");
+      error.status = 404;
+      return next(error);
+    }
+    res.json({ message: "Order status updated." });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getTopProducts = async (req, res, next) => {
+  try {
+    const limit = Number(req.query.limit) || 5;
+    res.json(await listTopProducts(limit));
+  } catch (error) {
+    next(error);
+  }
+};
+
+export {
+  postOrder,
+  getOrders,
+  getOrderCounts,
+  patchOrderStatus,
+  getTopProducts,
+};

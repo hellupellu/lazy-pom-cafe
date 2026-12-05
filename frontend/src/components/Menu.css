@@ -131,14 +131,6 @@
   font-size: 12px !important;
 }
 
-.menu-item-image {
-  width: 85px;
-  height: 85px;
-  flex-shrink: 0;
-  object-fit: cover;
-  border-radius: 14px;
-}
-
 /* Mobiilinäkymä */
 @media (max-width: 650px) {
   .menu-page {
@@ -175,11 +167,6 @@
 
   .menu-image {
     height: 230px;
-  }
-
-  .menu-item-image {
-    width: 70px;
-    height: 70px;
   }
 
   .menu-item-heading {

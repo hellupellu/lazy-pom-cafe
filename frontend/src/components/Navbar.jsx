@@ -6,6 +6,7 @@ const logo = "/lazypomlogo.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const isAdmin = !!localStorage.getItem("adminToken");
   const isLoggedIn = !!localStorage.getItem("customerToken");
 
@@ -26,7 +27,10 @@ const Navbar = () => {
       <div className="navbar-placeholder"></div>
 
       <header className={isScrolled ? "navbar navbar-scrolled" : "navbar"}>
-        <nav className="navbar-left">
+        <nav
+          className={`navbar-left ${menuOpen ? "navbar-mobile-open" : ""}`}
+          onClick={() => setMenuOpen(false)}
+        >
           <Link
             to="/"
             className="underline"
@@ -60,7 +64,18 @@ const Navbar = () => {
           <img src={logo} alt="Lazy Pom Cafe logo"></img>
         </Link>
 
-        <nav className="navbar-right">
+        <button
+          type="button"
+          className="navbar-menu-button"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? "x" : "≡"}
+        </button>
+
+        <nav
+          className={`navbar-right ${menuOpen ? "navbar-mobile-open" : ""}`}
+          onClick={() => setMenuOpen(false)}
+        >
           <Link to="/shop" className="underline">
             Shop
           </Link>

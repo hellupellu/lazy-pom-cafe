@@ -82,3 +82,13 @@
 .profile-error {
   color: #b3261e;
 }
+
+.profile-orders {
+  margin-top: 30px;
+}
+
+.profile-order {
+  border-top: 1px solid #d6c3ad;
+  padding-top: 20px;
+  margin-top: 20px;
+}

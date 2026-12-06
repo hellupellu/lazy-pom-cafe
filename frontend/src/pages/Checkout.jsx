@@ -4,7 +4,7 @@ import { useCartContext } from "../hooks/contextHooks";
 import "./Checkout.css";
 
 function Checkout() {
-  const { cartItems } = useCartContext();
+  const { cartItems, clearCart } = useCartContext();
   const navigate = useNavigate();
 
   const [step, setStep] = useState(1);
@@ -49,9 +49,17 @@ function Checkout() {
     setIsSubmitting(true);
 
     try {
+      const token = localStorage.getItem("customerToken");
+
+      const headers = { "Content-Type": "application/json" };
+
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+
       const response = await fetch("/api/v1/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           name,
           phone,
@@ -79,6 +87,7 @@ function Checkout() {
           totalPrice: data.totalPrice,
         },
       });
+      clearCart();
     } catch (err) {
       setError(err.message);
     } finally {

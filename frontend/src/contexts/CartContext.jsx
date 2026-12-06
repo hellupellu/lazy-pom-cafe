@@ -1,9 +1,16 @@
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 
 const CartContext = createContext(null);
 
 const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState([]);
+  const [cartItems, setCartItems] = useState(() => {
+    const savedCart = localStorage.getItem("lazyPomCart");
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("lazyPomCart", JSON.stringify(cartItems));
+  }, [cartItems]);
 
   // Lisää tuote ostoskoriin
   const addToCart = (product, quantity) => {
@@ -54,13 +61,21 @@ const CartProvider = ({ children }) => {
     setCartItems(updatedCart);
   };
 
+  const clearCart = () => {
+    setCartItems([]);
+  };
+
   return (
     <CartContext.Provider
-      value={{ cartItems, addToCart, changeQuantity, removeFromCart }}
+      value={{
+        cartItems,
+        addToCart,
+        changeQuantity,
+        removeFromCart,
+        clearCart,
+      }}
     >
       {children}
     </CartContext.Provider>
   );
 };
-
-export { CartContext, CartProvider };

@@ -2,6 +2,13 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import "./Profile.css";
 
+const statusLabels = {
+  new: "Processing",
+  ready: "Ready for pickup",
+  collected: "Collected",
+  cancelled: "Cancelled",
+};
+
 function Profile() {
   const navigate = useNavigate();
 
@@ -9,6 +16,9 @@ function Profile() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
+  const [orders, setOrders] = useState([]);
+  const [ordersError, setOrdersError] = useState("");
+  const [ordersLoading, setOrdersLoading] = useState(true);
 
   const [inputs, setInputs] = useState({
     name: "",
@@ -23,6 +33,7 @@ function Profile() {
       if (!token) {
         setError("You are not logged in.");
         setLoading(false);
+        setOrdersLoading(false);
         return;
       }
 
@@ -49,6 +60,25 @@ function Profile() {
         setError(error.message);
       } finally {
         setLoading(false);
+      }
+
+      try {
+        const response = await fetch("/api/v1/orders/my", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to load order history");
+        }
+
+        const data = await response.json();
+        setOrders(data);
+      } catch (error) {
+        setOrdersError(error.message);
+      } finally {
+        setOrdersLoading(false);
       }
     };
 
@@ -182,6 +212,45 @@ function Profile() {
             </>
           )}
         </div>
+      )}
+
+      {user && (
+        <section className="profile-details profile-orders">
+          <h2>Order History</h2>
+
+          {ordersLoading && <p>Loading orders...</p>}
+
+          {ordersError && <p className="profile-error">{ordersError}</p>}
+
+          {!ordersLoading && !ordersError && orders.length === 0 && (
+            <p>You have no orders yet.</p>
+          )}
+
+          {orders.map((order) => (
+            <div className="profile-order" key={order.order_id}>
+              <h3>Order #{order.order_id}</h3>
+
+              <p>
+                <strong>Status:</strong>{" "}
+                {statusLabels[order.status] || order.status}
+              </p>
+
+              <p>
+                <strong>Pickup:</strong> {order.pickup_time}
+              </p>
+
+              {order.items.map((item) => (
+                <p key={item.product_id}>
+                  {item.quantity} × {item.name}
+                </p>
+              ))}
+
+              <p>
+                <strong>Total:</strong> {Number(order.total_price).toFixed(2)} €
+              </p>
+            </div>
+          ))}
+        </section>
       )}
     </main>
   );

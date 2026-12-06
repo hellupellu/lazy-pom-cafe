@@ -4,11 +4,15 @@ import Menu from "../components/Menu";
 import Gallery from "../components/Gallery";
 import Contact from "../components/Contact";
 import Location from "../components/Location";
+import SpotifyPlaylist from "../components/SpotifyPlaylist";
 
 function Home() {
   return (
     <>
-      <WelcomeSection />
+      <div className="welcome-spotify">
+        <WelcomeSection />
+        <SpotifyPlaylist />
+      </div>
       <Deals />
       <Menu />
       <Gallery />

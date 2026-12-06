@@ -3,12 +3,27 @@ import { CartContext } from "./cart-context";
 
 const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
-    const savedCart = localStorage.getItem("lazyPomCart");
+    const userId = localStorage.getItem("customerToken")
+      ? localStorage.getItem("customerId")
+      : null;
+
+    const savedCart = userId
+      ? localStorage.getItem(`lazyPomCart_${userId}`)
+      : sessionStorage.getItem("lazyPomCart");
+
     return savedCart ? JSON.parse(savedCart) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem("lazyPomCart", JSON.stringify(cartItems));
+    const userId = localStorage.getItem("customerToken")
+      ? localStorage.getItem("customerId")
+      : null;
+
+    if (userId) {
+      localStorage.setItem(`lazyPomCart_${userId}`, JSON.stringify(cartItems));
+    } else {
+      sessionStorage.setItem("lazyPomCart", JSON.stringify(cartItems));
+    }
   }, [cartItems]);
 
   // Lisää tuote ostoskoriin
@@ -60,7 +75,42 @@ const CartProvider = ({ children }) => {
     setCartItems(updatedCart);
   };
 
+  const loginCart = (userId) => {
+    const guestCart = JSON.parse(sessionStorage.getItem("lazyPomCart") || "[]");
+
+    const savedCart = JSON.parse(
+      localStorage.getItem(`lazyPomCart_${userId}`) || "[]",
+    );
+
+    const updatedCart = [...savedCart];
+
+    for (const item of guestCart) {
+      const existingItem = updatedCart.find(
+        (product) => product.product_id === item.product_id,
+      );
+
+      if (existingItem) {
+        existingItem.quantity += item.quantity;
+      } else {
+        updatedCart.push(item);
+      }
+    }
+
+    localStorage.setItem("customerId", String(userId));
+    localStorage.removeItem("lazyPomCart");
+    sessionStorage.removeItem("lazyPomCart");
+    setCartItems(updatedCart);
+  };
+
   const clearCart = () => {
+    const userId = localStorage.getItem("customerId");
+
+    if (userId) {
+      localStorage.removeItem(`lazyPomCart_${userId}`);
+    }
+
+    localStorage.removeItem("lazyPomCart");
+    sessionStorage.removeItem("lazyPomCart");
     setCartItems([]);
   };
 
@@ -72,6 +122,7 @@ const CartProvider = ({ children }) => {
         changeQuantity,
         removeFromCart,
         clearCart,
+        loginCart,
       }}
     >
       {children}

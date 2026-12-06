@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import "./Login.css";
+import { useCartContext } from "../hooks/contextHooks";
 
 function Login() {
   const navigate = useNavigate();
+  const { loginCart } = useCartContext();
 
   const [inputs, setInputs] = useState({
     email: "",
@@ -43,6 +45,7 @@ function Login() {
         navigate("/admin");
       } else if (data.user.role === "customer") {
         localStorage.setItem("customerToken", data.token);
+        loginCart(data.user.user_id);
         navigate("/");
       } else {
         throw new Error("Unknown user role");

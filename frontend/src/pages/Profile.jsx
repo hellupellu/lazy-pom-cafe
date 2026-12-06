@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import "./Profile.css";
+import { useCartContext } from "../hooks/contextHooks";
 
 const statusLabels = {
   new: "Processing",
@@ -11,6 +12,7 @@ const statusLabels = {
 
 function Profile() {
   const navigate = useNavigate();
+  const { clearCart } = useCartContext();
 
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
@@ -138,7 +140,9 @@ function Profile() {
   };
 
   const handleLogout = () => {
+    clearCart();
     localStorage.removeItem("customerToken");
+    localStorage.removeItem("customerId");
     navigate("/login");
   };
 

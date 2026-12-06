@@ -32,7 +32,14 @@ function Cart() {
                   <img src={item.image_url} alt={item.name} />
 
                   <div>
-                    <h2>{item.name}</h2>
+                    <div className="cart-item-title">
+                      <h2>{item.name}</h2>
+
+                      {item.menu_type === "daily" && (
+                        <span className="cart-daily-badge">DAILY DEAL</span>
+                      )}
+                    </div>
+
                     <p>{Number(item.price).toFixed(2)} € / item</p>
                   </div>
                 </div>

@@ -9,6 +9,8 @@ function Contact() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (event) => {
     setFormData({
@@ -17,18 +19,40 @@ function Contact() {
     });
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    console.log("Contact form submitted:", formData);
+    setLoading(true);
+    setError("");
+    setSubmitted(false);
 
-    setSubmitted(true);
+    try {
+      const response = await fetch("/api/v1/feedbacks", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-    setFormData({
-      name: "",
-      email: "",
-      message: "",
-    });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Could not send your message.");
+      }
+
+      setSubmitted(true);
+
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
+      });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -46,6 +70,7 @@ function Contact() {
           placeholder="Your name"
           value={formData.name}
           onChange={handleChange}
+          maxLength={100}
           required
         />
 
@@ -55,6 +80,7 @@ function Contact() {
           placeholder="Your email"
           value={formData.email}
           onChange={handleChange}
+          maxLength={255}
           required
         />
 
@@ -63,16 +89,21 @@ function Contact() {
           placeholder="Your message..."
           value={formData.message}
           onChange={handleChange}
+          maxLength={2000}
           required
         />
 
-        <button type="submit">Send Message</button>
+        <button type="submit" disabled={loading}>
+          {loading ? "Sending..." : "Send Message"}
+        </button>
 
         {submitted && (
           <p className="contact-success">
             Thank you! Your message has been received. You're paw-some!
           </p>
         )}
+
+        {error && <p className="contact-error">{error}</p>}
       </form>
     </section>
   );

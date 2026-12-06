@@ -70,6 +70,17 @@
   margin: 5px 0 0;
 }
 
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.contact-error {
+  color: #a83232;
+  font-size: 15px;
+  margin: 5px 0 0;
+}
+
 @media (max-width: 650px) {
   .contact {
     padding: 45px 20px;

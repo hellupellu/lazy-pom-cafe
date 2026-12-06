@@ -128,7 +128,14 @@ function Shop() {
           {filteredProducts.map((product) => (
             <div className="shop-card" key={product.product_id}>
               <Link to="/product" state={product} className="shop-product-link">
-                <img src={product.image_url} alt={product.name} />
+                <div className="shop-card-image">
+                  <img src={product.image_url} alt={product.name} />
+
+                  {product.menu_type === "daily" && (
+                    <span className="shop-daily-badge">DAILY DEAL</span>
+                  )}
+                </div>
+
                 <h3>{product.name}</h3>
               </Link>
 

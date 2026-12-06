@@ -33,8 +33,8 @@ const Admin = () => {
         <NavLink to="/admin/orders" className="admin-link">
           Orders
         </NavLink>
-        <NavLink to="/admin/specials" className="admin-link">
-          Weekly specials
+        <NavLink to="/admin/feedbacks" className="admin-link">
+          Feedbacks
         </NavLink>
         <Link to="/" className="admin-link admin-home-link">
           Back to homepage

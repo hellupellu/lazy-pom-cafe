@@ -188,3 +188,10 @@
     max-height: 500px;
   }
 }
+
+.menu-item-old-price {
+  text-decoration: line-through;
+  color: #8c8175;
+  font-size: 13px;
+  margin-right: 5px;
+}

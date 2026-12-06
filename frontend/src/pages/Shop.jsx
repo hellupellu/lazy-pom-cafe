@@ -69,7 +69,7 @@ function Shop() {
 
       <section className="shop-info">
         <div>
-          <h2>Good to know:</h2>
+          <h2>Good to know</h2>
           <p>
             Order online and pick up your treats at your selected time. We
             currently offer pickup only, no delivery!

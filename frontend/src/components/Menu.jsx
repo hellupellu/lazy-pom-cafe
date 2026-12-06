@@ -31,7 +31,15 @@ function Menu() {
             <div className="menu-item-content">
               <div className="menu-item-heading">
                 <h3>{product.name}</h3>
+
                 <span className="menu-item-price">
+                  {product.menu_type === "daily" &&
+                    product.original_price != null &&
+                    Number(product.original_price) > Number(product.price) && (
+                      <span className="menu-item-old-price">
+                        {Number(product.original_price).toFixed(2)} €
+                      </span>
+                    )}
                   {Number(product.price).toFixed(2)} €
                 </span>
               </div>

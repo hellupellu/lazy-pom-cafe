@@ -54,6 +54,29 @@
   margin: 0 0 10px;
 }
 
+.cart-item-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cart-item-title h2 {
+  margin: 0;
+}
+
+.cart-daily-badge {
+  display: inline-block;
+  padding: 4px 9px;
+  background-color: #e8d8c5;
+  color: #514437;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
 .cart-item-product p {
   margin: 0;
   font-size: 14px;

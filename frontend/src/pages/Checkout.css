@@ -80,9 +80,17 @@
   color: white;
   padding: 12px 25px;
   border: none;
-  border-radius: 20px;
+  border-radius: 25px;
   cursor: pointer;
   margin-top: 20px;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.pickup-details button:hover:not(:disabled) {
+  background-color: #75604c;
+  transform: translateY(-2px);
 }
 
 .checkout-time-slots {
@@ -96,15 +104,23 @@
   background-color: white;
   color: #514437;
   border: 1px solid #d6c3ad;
-  border-radius: 20px;
+  border-radius: 25px;
   padding: 15px;
   margin: 0;
   font: inherit;
   cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.pickup-details .checkout-time-slot.selected:hover:not(:disabled) {
+  background-color: #514437;
 }
 
 .pickup-details .checkout-time-slot:hover:not(:disabled) {
   background-color: #f0e9dd;
+  transform: translateY(-2px);
 }
 
 .pickup-details .checkout-time-slot.selected {

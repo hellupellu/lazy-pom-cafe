@@ -1,10 +1,38 @@
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "./Location.css";
+import { useState, useEffect } from "react";
 import L from "leaflet";
 
 function Location() {
   const position = [60.25813, 24.84423];
+
+  const [departures, setDepartures] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const getDepartures = async () => {
+      try {
+        const response = await fetch("/api/v1/hsl/departures");
+
+        if (!response.ok) {
+          throw new Error("Could not load departures");
+        }
+
+        const data = await response.json();
+        setDepartures(data);
+      } catch (error) {
+        console.error(error);
+        setError("Could not load bus departures.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getDepartures();
+  }, []);
+
   const pomIcon = L.icon({
     iconUrl: "/pomlogo2.png",
     iconSize: [45, 45],
@@ -42,6 +70,34 @@ function Location() {
               <Popup>Lazy Pom Cafe</Popup>
             </Marker>
           </MapContainer>
+        </div>
+      </div>
+
+      <div className="location-departures">
+        <h3>Nearby Bus Departures</h3>
+
+        {loading && <p>Loading departures...</p>}
+        {error && <p>{error}</p>}
+
+        {!loading && !error && departures.length === 0 && (
+          <p>No upcoming departures.</p>
+        )}
+
+        <div className="departures-list">
+          {departures.map((departure, index) => (
+            <div className="departure-item" key={index}>
+              <strong>{departure.line}</strong>
+              <span>{departure.destination}</span>
+              <span>
+                {new Date(departure.time * 1000).toLocaleTimeString("fi-FI", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  timeZone: "Europe/Helsinki",
+                })}
+              </span>
+              <span>{departure.stop}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

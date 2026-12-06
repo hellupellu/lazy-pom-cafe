@@ -47,7 +47,7 @@ orderRouter.post(
 );
 
 const STATUSES = ["new", "ready", "collected", "cancelled"];
-'orderRouter.get("/my", authenticateToken, getMyOrders);
+orderRouter.get("/my", authenticateToken, getMyOrders);
 
 orderRouter.get(
   "/",

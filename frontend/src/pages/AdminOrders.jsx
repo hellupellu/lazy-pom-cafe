@@ -27,7 +27,7 @@ const AdminOrders = () => {
       await changeStatus(order.order_id, status);
       setMessage({
         text: `Order #${order.order_id} is now "${status}".`,
-        type: "success",
+        type: status === "cancelled" ? "cancelled" : "success",
       });
     } catch (err) {
       setMessage({ text: err.message, type: "error" });

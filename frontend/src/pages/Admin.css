@@ -368,6 +368,12 @@
   background: #e3f0dc;
   color: #2d5a1b;
 }
+
+.admin-message.cancelled {
+  background: #f8dcdc;
+  color: #7a2020;
+}
+
 .admin-message.error {
   background: #f8dcdc;
   color: #7a2020;

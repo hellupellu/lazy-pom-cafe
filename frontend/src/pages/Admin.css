@@ -679,3 +679,14 @@
 .admin-status.cancelled {
   background: #f8dcdc;
 }
+
+.admin-table-scroll {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.admin-table-scroll .admin-table th {
+  position: sticky;
+  top: 0;
+  background-color: rgb(243, 231, 217);
+}

@@ -1,21 +1,22 @@
 import { useCallback, useEffect, useState } from "react";
 import fetchData from "../utils/fetchData";
 
-const useProducts = () => {
+const useProducts = (includeHidden = false) => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const loadProducts = useCallback(async () => {
     try {
-      setProducts(await fetchData("/products"));
+      const path = includeHidden ? "/products/admin" : "/products";
+      setProducts(await fetchData(path));
       setError("");
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [includeHidden]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -60,6 +61,15 @@ const useProducts = () => {
     await loadProducts();
   };
 
+  const toggleProductVisibility = async (id, isVisible) => {
+    await fetchData(`/products/${id}/visibility`, {
+      method: "PATCH",
+      body: { is_visible: isVisible },
+    });
+
+    await loadProducts();
+  };
+
   return {
     products,
     loading,
@@ -68,6 +78,7 @@ const useProducts = () => {
     updateProduct,
     deleteProduct,
     uploadProductImage,
+    toggleProductVisibility,
   };
 };
 

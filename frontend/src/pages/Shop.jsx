@@ -1,5 +1,6 @@
-import { useRef, useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
+
 import { useCartContext } from "../hooks/contextHooks";
 import "./Shop.css";
 import SideCart from "../components/SideCart";
@@ -7,7 +8,20 @@ import { useProducts } from "../hooks/productHooks";
 
 function Shop() {
   const { products, loading, error } = useProducts();
-  const [activeMenu, setActiveMenu] = useState("human");
+
+  const location = useLocation();
+  const [activeMenu, setActiveMenu] = useState(
+    location.state?.returnToShop ? location.state.activeMenu : "human",
+  );
+
+  useEffect(() => {
+    if (!loading && location.state?.returnToShop) {
+      document.querySelector(".shop-categories")?.scrollIntoView({
+        block: "start",
+      });
+    }
+  }, [loading, location.state]);
+
   const [showInfo, setShowInfo] = useState(false);
   const [messages, setMessages] = useState([]);
   const [isSideCartOpen, setIsSideCartOpen] = useState(false);
@@ -22,6 +36,14 @@ function Shop() {
 
     return product.category !== "dog_treat";
   });
+
+  const productGroups =
+    activeMenu === "human"
+      ? [
+          { title: "Food", category: "food" },
+          { title: "Drinks", category: "drink" },
+        ]
+      : [{ title: "Treats", category: "dog_treat" }];
 
   const handleAddToCart = (product) => {
     addToCart(product, 1);
@@ -124,45 +146,71 @@ function Shop() {
           ))}
         </div>
 
-        <div className="shop-grid">
-          {filteredProducts.map((product) => (
-            <div className="shop-card" key={product.product_id}>
-              <Link to="/product" state={product} className="shop-product-link">
-                <div className="shop-card-image">
-                  <img src={product.image_url} alt={product.name} />
+        {productGroups.map((group) => (
+          <div className="shop-product-group" key={group.category}>
+            <h2>{group.title}</h2>
 
-                  {product.menu_type === "daily" && (
-                    <span className="shop-daily-badge">DAILY DEAL</span>
-                  )}
-                </div>
+            <div className="shop-grid">
+              {filteredProducts
+                .filter((product) => product.category === group.category)
+                .map((product) => (
+                  <div className="shop-card" key={product.product_id}>
+                    <Link
+                      to="/product"
+                      state={{ product, activeMenu }}
+                      className="shop-product-link"
+                    >
+                      <div className="shop-card-image">
+                        <img src={product.image_url} alt={product.name} />
 
-                <h3>{product.name}</h3>
-              </Link>
+                        {product.menu_type === "daily" && (
+                          <span className="shop-daily-badge">DAILY DEAL</span>
+                        )}
+                      </div>
 
-              {product.dietary_info && (
-                <p className="shop-card-extra">
-                  <strong>Dietary info:</strong> {product.dietary_info}
-                </p>
-              )}
+                      <h3>{product.name}</h3>
+                    </Link>
 
-              {product.allergens?.length > 0 && (
-                <p className="shop-card-extra">
-                  <strong>Allergens:</strong>{" "}
-                  {product.allergens
-                    .map((allergen) => allergen.name)
-                    .join(", ")}
-                </p>
-              )}
+                    {product.dietary_info && (
+                      <p className="shop-card-extra">
+                        <strong>Dietary info:</strong> {product.dietary_info}
+                      </p>
+                    )}
 
-              <div className="shop-card-bottom">
-                <p>{product.price.toFixed(2)} €</p>
-                <button onClick={() => handleAddToCart(product)}>
-                  Add to cart
-                </button>
-              </div>
+                    {product.allergens?.length > 0 && (
+                      <p className="shop-card-extra">
+                        <strong>Allergens:</strong>{" "}
+                        {product.allergens
+                          .map((allergen) => allergen.name)
+                          .join(", ")}
+                      </p>
+                    )}
+
+                    <div className="shop-card-bottom">
+                      <div className="shop-prices">
+                        {product.menu_type === "daily" &&
+                          product.original_price != null &&
+                          Number(product.original_price) >
+                            Number(product.price) && (
+                            <span className="shop-old-price">
+                              {Number(product.original_price).toFixed(2)} €
+                            </span>
+                          )}
+
+                        <span className="shop-current-price">
+                          {Number(product.price).toFixed(2)} €
+                        </span>
+                      </div>
+
+                      <button onClick={() => handleAddToCart(product)}>
+                        Add to cart
+                      </button>
+                    </div>
+                  </div>
+                ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </section>
 
       <SideCart

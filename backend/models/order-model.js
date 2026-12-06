@@ -18,7 +18,7 @@ const createOrder = async ({
 
     for (const item of items) {
       const [products] = await connection.execute(
-        "SELECT price FROM Products WHERE product_id = ?",
+        "SELECT price FROM Products WHERE product_id = ? AND is_visible = 1",
         [item.product_id],
       );
 

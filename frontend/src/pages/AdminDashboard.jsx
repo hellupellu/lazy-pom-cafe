@@ -3,9 +3,9 @@ import { useOrderCounts, useTopProducts } from "../hooks/orderHooks";
 import { useProducts } from "../hooks/productHooks";
 
 const AdminDashboard = () => {
-  const { products, loading } = useProducts();
+  const { products, loading } = useProducts(true);
   const counts = useOrderCounts();
-  const { topProducts, loading: topLoading } = useTopProducts(5);
+  const { topProducts, loading: topLoading } = useTopProducts(20);
 
   return (
     <>
@@ -30,7 +30,7 @@ const AdminDashboard = () => {
         <h2>Most ordered products</h2>
         <p className="admin-description">Cancelled orders are not counted.</p>
 
-        <div className="admin-table-wrap">
+        <div className="admin-table-wrap admin-table-scroll">
           <table className="admin-table">
             <thead>
               <tr>

@@ -62,7 +62,7 @@ const AdminOrders = () => {
       )}
       {error && <p className="admin-message error">{error}</p>}
 
-      <div className="admin-table-wrap">
+      <div className="admin-table-wrap admin-table-scroll">
         <table className="admin-table">
           <thead>
             <tr>

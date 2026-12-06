@@ -4,6 +4,7 @@ import {
   addProduct,
   modifyProduct,
   removeProduct,
+  setProductVisibility,
 } from "../models/product-model.js";
 
 const handleDatabaseError = (error, next) => {
@@ -90,6 +91,33 @@ const deleteProduct = async (req, res, next) => {
   }
 };
 
+const getAdminProducts = async (req, res, next) => {
+  try {
+    res.json(await listAllProducts(true));
+  } catch (error) {
+    next(error);
+  }
+};
+
+const patchProductVisibility = async (req, res, next) => {
+  try {
+    const result = await setProductVisibility(
+      req.params.id,
+      req.body.is_visible,
+    );
+
+    if (!result) {
+      const error = new Error("Product not found");
+      error.status = 404;
+      return next(error);
+    }
+
+    res.json({ message: "Product visibility updated." });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export {
   getProducts,
   getProductById,
@@ -97,4 +125,6 @@ export {
   putProduct,
   deleteProduct,
   postProductImage,
+  getAdminProducts,
+  patchProductVisibility,
 };

@@ -1,18 +1,23 @@
 .product-page {
-  max-width: 1200px;
-  margin: 40px auto;
-  padding: 20px;
+  width: 100%;
+  max-width: none;
+  min-height: 80vh;
+  margin: 0;
+  padding: 40px max(20px, calc((100% - 1200px) / 2));
+  box-sizing: border-box;
   background-color: #f6ebdd;
 }
 
-.product-page a {
+.product-page > a,
+.product-details a {
   color: #514437;
   text-decoration: none;
   font-weight: 600;
   transition: color 0.2s ease;
 }
 
-.product-page a:hover {
+.product-page > a:hover,
+.product-details a:hover {
   text-decoration: underline;
   color: #75604c;
 }
@@ -127,7 +132,7 @@
 
 @media (max-width: 700px) {
   .product-page {
-    margin: 20px auto;
+    margin: 0;
     padding: 20px;
   }
 

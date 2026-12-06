@@ -36,7 +36,8 @@
 .deal-info {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 10px;
   margin-bottom: 5px;
 }
 
@@ -45,6 +46,8 @@
   margin: 0;
   font-weight: bold;
   color: #514437;
+  flex: 1;
+  min-width: 0;
 }
 
 .deal-info span {
@@ -131,4 +134,24 @@
   .deal-card p {
     font-size: 14px;
   }
+}
+
+.deal-prices {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.deal-prices .deal-old-price {
+  color: #8c8175;
+  text-decoration: line-through;
+  font-weight: normal;
+  font-size: 13px;
+}
+
+.deal-prices .deal-current-price {
+  color: #514437;
+  font-weight: bold;
 }

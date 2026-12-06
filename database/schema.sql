@@ -22,10 +22,12 @@ CREATE TABLE Products (
   name VARCHAR(100) NOT NULL,
   description TEXT NULL,
   price DECIMAL(6,2) NOT NULL,
+  original_price DECIMAL(6,2) NULL,
   menu_type VARCHAR(30) NOT NULL COMMENT 'regular, daily or weekly_special',
   category VARCHAR(30) NOT NULL COMMENT 'food, drink or dog_treat',
   dietary_info VARCHAR(255) NULL COMMENT 'e.g. Vegan, Gluten-free',
   image_url VARCHAR(255) NULL,
+  is_visible TINYINT(1) NOT NULL DEFAULT 1,
   CONSTRAINT chk_products_price CHECK (price >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

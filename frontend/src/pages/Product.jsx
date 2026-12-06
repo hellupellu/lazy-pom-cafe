@@ -1,21 +1,43 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLocation, Link } from "react-router";
 import { useCartContext } from "../hooks/contextHooks";
+import SideCart from "../components/SideCart";
+import "./Shop.css";
 import "./Product.css";
 
 // Helena - Yksittäisen tuotteen sivu
 
 function Product() {
   const location = useLocation();
-  const product = location.state;
+  const product = location.state?.product || location.state;
+
+  const activeMenu =
+    location.state?.activeMenu ||
+    (product?.category === "dog_treat" ? "dog" : "human");
 
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCartContext();
+  const [messages, setMessages] = useState([]);
+  const [isSideCartOpen, setIsSideCartOpen] = useState(false);
+  const nextId = useRef(0);
+
+  const handleAddToCart = () => {
+    addToCart(product, quantity);
+
+    const id = ++nextId.current;
+
+    setMessages((prev) => [...prev, { id, name: product.name }]);
+
+    setTimeout(() => {
+      setMessages((prev) => prev.filter((message) => message.id !== id));
+    }, 4000);
+  };
 
   if (!product) {
     return (
       <main className="product-page">
         <p>Product not found.</p>
+
         <Link to="/shop">Back to shop</Link>
       </main>
     );
@@ -25,7 +47,9 @@ function Product() {
 
   return (
     <main className="product-page">
-      <Link to="/shop">Back to shop</Link>
+      <Link to="/shop" state={{ returnToShop: true, activeMenu }}>
+        Back to shop
+      </Link>
 
       <div className="product-content">
         <img src={product.image_url} alt={product.name} />
@@ -64,15 +88,45 @@ function Product() {
 
           <p>Total: {totalPrice.toFixed(2)} €</p>
 
-          <button onClick={() => addToCart(product, quantity)}>
-            Add to cart
-          </button>
+          <button onClick={handleAddToCart}>Add to cart</button>
 
           <p>
             <Link to="/cart">View cart</Link>
           </p>
         </div>
       </div>
+
+      <div className="shop-notifications">
+        {messages.map((message) => (
+          <div className="shop-message" key={message.id}>
+            <span className="shop-message-text">
+              {message.name} added to cart!
+            </span>
+
+            <button
+              className="shop-view-cart"
+              onClick={() => setIsSideCartOpen(true)}
+            >
+              View cart
+            </button>
+
+            <button
+              onClick={() =>
+                setMessages((prev) =>
+                  prev.filter((item) => item.id !== message.id),
+                )
+              }
+            >
+              x
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <SideCart
+        isOpen={isSideCartOpen}
+        onClose={() => setIsSideCartOpen(false)}
+      />
     </main>
   );
 }

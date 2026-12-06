@@ -249,9 +249,15 @@ function Checkout() {
 
           {step === 3 && (
             <div className="checkout-saved">
-              <p>{name}</p>
-              <p>{email}</p>
-              <p>{phone}</p>
+              <p>
+                <strong>Name:</strong> {name}
+              </p>
+              <p>
+                <strong>Email:</strong> {email}
+              </p>
+              <p>
+                <strong>Phone number:</strong> {phone}
+              </p>
 
               <button type="button" onClick={() => setStep(2)}>
                 Change
@@ -283,14 +289,16 @@ function Checkout() {
 
           {cartItems.length > 0 ? (
             <>
-              {cartItems.map((item) => (
-                <div key={item.product_id}>
-                  <p>{item.name}</p>
-                  <p>
-                    {item.quantity} x {Number(item.price).toFixed(2)} €
-                  </p>
-                </div>
-              ))}
+              <div className="order-summary-items">
+                {cartItems.map((item) => (
+                  <div key={item.product_id}>
+                    <p>{item.name}</p>
+                    <p>
+                      {item.quantity} x {Number(item.price).toFixed(2)} €
+                    </p>
+                  </div>
+                ))}
+              </div>
 
               <h3>Total: {totalPrice.toFixed(2)} €</h3>
             </>

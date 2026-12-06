@@ -76,11 +76,19 @@ const Navbar = () => {
           className={`navbar-right ${menuOpen ? "navbar-mobile-open" : ""}`}
           onClick={() => setMenuOpen(false)}
         >
-          <Link to="/shop" className="underline">
+          <Link
+            to="/shop"
+            className="underline"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             Shop
           </Link>
 
-          <Link to="/cart" className="underline">
+          <Link
+            to="/cart"
+            className="underline"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             View cart
           </Link>
 
@@ -89,7 +97,11 @@ const Navbar = () => {
               ADMIN
             </Link>
           ) : isLoggedIn ? (
-            <Link to="/profile" className="login-button">
+            <Link
+              to="/profile"
+              className="login-button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            >
               My Profile
             </Link>
           ) : (

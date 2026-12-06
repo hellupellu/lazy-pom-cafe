@@ -459,3 +459,35 @@
     font-size: 12px !important;
   }
 }
+
+.shop-product-group {
+  margin-top: 40px;
+}
+
+.shop-product-group h2 {
+  font-size: 28px;
+  color: #514437;
+  margin-bottom: 20px;
+}
+
+.shop-categories {
+  scroll-margin-top: 160px;
+}
+
+.shop-prices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shop-old-price {
+  color: #81776d;
+  text-decoration: line-through;
+  font-size: 13px;
+}
+
+.shop-current-price {
+  color: #514437;
+  font-weight: bold;
+}

@@ -8,6 +8,8 @@ import {
   putProduct,
   deleteProduct,
   postProductImage,
+  getAdminProducts,
+  patchProductVisibility,
 } from "../controllers/product-controller.js";
 import {
   authenticateToken,
@@ -26,6 +28,9 @@ const productRules = [
   body("name").trim().notEmpty().isLength({ max: 100 }),
   body("description").optional({ values: "falsy" }).trim(),
   body("price").isFloat({ min: 0, max: 9999.99 }),
+  body("original_price")
+    .optional({ values: "null" })
+    .isFloat({ min: 0, max: 9999.99 }),
   body("menu_type").isIn(MENU_TYPES),
   body("category").isIn(CATEGORIES),
   body("dietary_info")
@@ -36,6 +41,18 @@ const productRules = [
   body("allergens").optional().isArray(),
   body("allergens.*").isInt({ min: 1 }).toInt(),
 ];
+
+productRouter.get("/admin", authenticateToken, requireAdmin, getAdminProducts);
+
+productRouter.patch(
+  "/:id/visibility",
+  authenticateToken,
+  requireAdmin,
+  idRule,
+  body("is_visible").isBoolean().toBoolean(),
+  validationErrors,
+  patchProductVisibility,
+);
 
 productRouter
   .route("/")

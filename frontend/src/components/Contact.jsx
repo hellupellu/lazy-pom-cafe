@@ -103,7 +103,13 @@ function Contact() {
           </p>
         )}
 
-        {error && <p className="contact-error">{error}</p>}
+        {error && (
+          <p className="contact-error">
+            {error === "email: Invalid value"
+              ? "Please enter a valid email address."
+              : error}
+          </p>
+        )}
       </form>
     </section>
   );

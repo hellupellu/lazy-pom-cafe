@@ -19,16 +19,18 @@ const withAllergens = async (products) => {
   }));
 };
 
-const listAllProducts = async () => {
-  const [rows] = await promisePool.query(
-    "SELECT * FROM Products ORDER BY product_id",
-  );
+const listAllProducts = async (includeHidden = false) => {
+  const sql = includeHidden
+    ? "SELECT * FROM Products ORDER BY product_id"
+    : "SELECT * FROM Products WHERE is_visible = 1 ORDER BY product_id";
+
+  const [rows] = await promisePool.query(sql);
   return withAllergens(rows);
 };
 
 const findProductById = async (id) => {
   const [rows] = await promisePool.execute(
-    "SELECT * FROM Products WHERE product_id = ?",
+    "SELECT * FROM Products WHERE product_id = ? AND is_visible = 1",
     [id],
   );
   if (rows.length === 0) {
@@ -46,12 +48,13 @@ const addProduct = async (product) => {
     await connection.beginTransaction();
     const [result] = await connection.execute(
       `INSERT INTO Products
-       (name, description, price, menu_type, category, dietary_info, image_url)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+       (name, description, price, original_price, menu_type, category, dietary_info, image_url)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         product.name,
         orNull(product.description),
         product.price,
+        product.original_price ?? null,
         product.menu_type,
         product.category,
         orNull(product.dietary_info),
@@ -84,12 +87,13 @@ const modifyProduct = async (id, product) => {
   try {
     await connection.beginTransaction();
     const [result] = await connection.execute(
-      `UPDATE Products SET name = ?, description = ?, price = ?, menu_type = ?,
+      `UPDATE Products SET name = ?, description = ?, price = ?, original_price = ?, menu_type = ?,
        category = ?, dietary_info = ?, image_url = ? WHERE product_id = ?`,
       [
         product.name,
         orNull(product.description),
         product.price,
+        product.original_price ?? null,
         product.menu_type,
         product.category,
         orNull(product.dietary_info),
@@ -124,6 +128,19 @@ const modifyProduct = async (id, product) => {
   }
 };
 
+const setProductVisibility = async (id, isVisible) => {
+  const [result] = await promisePool.execute(
+    "UPDATE Products SET is_visible = ? WHERE product_id = ?",
+    [isVisible, id],
+  );
+
+  if (result.affectedRows === 0) {
+    return false;
+  }
+
+  return { message: "success" };
+};
+
 const removeProduct = async (id) => {
   const [result] = await promisePool.execute(
     "DELETE FROM Products WHERE product_id = ?",
@@ -140,5 +157,6 @@ export {
   findProductById,
   addProduct,
   modifyProduct,
+  setProductVisibility,
   removeProduct,
 };

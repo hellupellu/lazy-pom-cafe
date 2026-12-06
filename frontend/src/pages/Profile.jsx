@@ -134,6 +134,7 @@ function Profile() {
 
       setUser(data.user);
       setIsEditing(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
       setError(error.message);
     }
@@ -228,30 +229,33 @@ function Profile() {
             <p>You have no orders yet.</p>
           )}
 
-          {orders.map((order) => (
-            <div className="profile-order" key={order.order_id}>
-              <h3>Order #{order.order_id}</h3>
+          <div className="profile-orders-list">
+            {orders.map((order) => (
+              <div className="profile-order" key={order.order_id}>
+                <h3>Order #{order.order_id}</h3>
 
-              <p>
-                <strong>Status:</strong>{" "}
-                {statusLabels[order.status] || order.status}
-              </p>
-
-              <p>
-                <strong>Pickup:</strong> {order.pickup_time}
-              </p>
-
-              {order.items.map((item) => (
-                <p key={item.product_id}>
-                  {item.quantity} × {item.name}
+                <p>
+                  <strong>Status:</strong>{" "}
+                  {statusLabels[order.status] || order.status}
                 </p>
-              ))}
 
-              <p>
-                <strong>Total:</strong> {Number(order.total_price).toFixed(2)} €
-              </p>
-            </div>
-          ))}
+                <p>
+                  <strong>Pickup:</strong> {order.pickup_time}
+                </p>
+
+                {order.items.map((item) => (
+                  <p key={item.product_id}>
+                    {item.quantity} × {item.name}
+                  </p>
+                ))}
+
+                <p>
+                  <strong>Total:</strong> {Number(order.total_price).toFixed(2)}{" "}
+                  €
+                </p>
+              </div>
+            ))}
+          </div>
         </section>
       )}
     </main>

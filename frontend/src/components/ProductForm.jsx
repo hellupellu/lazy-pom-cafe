@@ -16,6 +16,7 @@ const emptyProduct = {
   name: "",
   description: "",
   price: "",
+  original_price: "",
   menu_type: "regular",
   category: "food",
   dietary_info: "",
@@ -40,6 +41,7 @@ const ProductForm = ({
           category: product.category,
           dietary_info: product.dietary_info ?? "",
           image_url: product.image_url ?? "",
+          original_price: String(product.original_price ?? ""),
           allergens: product.allergens.map((a) => a.allergen_id),
         }
       : emptyProduct,
@@ -109,6 +111,8 @@ const ProductForm = ({
       await onSave({
         ...inputs,
         price: Number(inputs.price),
+        original_price:
+          inputs.original_price === "" ? null : Number(inputs.original_price),
         image_url: imageUrl,
       });
 
@@ -154,6 +158,20 @@ const ProductForm = ({
             value={inputs.price}
             onChange={handleChange}
             required
+          />
+        </label>
+
+        <label htmlFor="original_price">
+          Original price (€)
+          <input
+            id="original_price"
+            name="original_price"
+            type="number"
+            min="0"
+            max="9999.99"
+            step="0.01"
+            value={inputs.original_price}
+            onChange={handleChange}
           />
         </label>
 

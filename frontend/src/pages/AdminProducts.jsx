@@ -16,7 +16,8 @@ const AdminProducts = () => {
     updateProduct,
     deleteProduct,
     uploadProductImage,
-  } = useProducts();
+    toggleProductVisibility,
+  } = useProducts(true);
   const allergens = useAllergens();
   const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState({ text: "", type: "success" });
@@ -31,6 +32,19 @@ const AdminProducts = () => {
     } else {
       await addProduct(values);
       showMessage(`"${values.name}" added.`);
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleVisibility = async (product) => {
+    try {
+      await toggleProductVisibility(product.product_id, !product.is_visible);
+
+      const status = product.is_visible ? "hidden" : "visible";
+      showMessage(`"${product.name}" is now ${status}.`);
+    } catch (err) {
+      showMessage(err.message, "error");
     }
   };
 
@@ -120,8 +134,12 @@ const AdminProducts = () => {
                           className="admin-thumb"
                         />
                       )}
+
                       <div>
                         <strong>{product.name}</strong>
+                        {!product.is_visible && (
+                          <small>Hidden from customers</small>
+                        )}
                         {product.dietary_info && (
                           <small>{product.dietary_info}</small>
                         )}
@@ -146,6 +164,15 @@ const AdminProducts = () => {
                     >
                       Edit
                     </button>
+
+                    <button
+                      type="button"
+                      className="admin-button secondary"
+                      onClick={() => handleVisibility(product)}
+                    >
+                      {product.is_visible ? "Hide" : "Show"}
+                    </button>
+
                     <button
                       type="button"
                       className="admin-button danger"

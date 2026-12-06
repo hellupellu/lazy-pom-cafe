@@ -176,3 +176,15 @@
     gap: 8px;
   }
 }
+
+.menu-products-scroll {
+  max-height: 450px;
+  overflow-y: auto;
+  padding-right: 12px;
+}
+
+@media (max-width: 650px) {
+  .menu-products-scroll {
+    max-height: 500px;
+  }
+}

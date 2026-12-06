@@ -92,3 +92,9 @@
   padding-top: 20px;
   margin-top: 20px;
 }
+
+.profile-orders-list {
+  max-height: 450px;
+  overflow-y: auto;
+  padding-right: 10px;
+}

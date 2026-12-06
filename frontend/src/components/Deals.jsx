@@ -37,7 +37,19 @@ function Deals() {
 
               <div className="deal-info">
                 <h3>{product.name}</h3>
-                <span>{Number(product.price).toFixed(2)} €</span>
+
+                <div className="deal-prices">
+                  {product.original_price != null &&
+                    Number(product.original_price) > Number(product.price) && (
+                      <span className="deal-old-price">
+                        {Number(product.original_price).toFixed(2)} €
+                      </span>
+                    )}
+
+                  <span className="deal-current-price">
+                    {Number(product.price).toFixed(2)} €
+                  </span>
+                </div>
               </div>
 
               <span className="deal-category">

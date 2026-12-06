@@ -24,41 +24,47 @@ function Menu() {
       return <p>No products available yet.</p>;
     }
 
-    return items.map((product) => (
-      <article className="menu-item" key={product.product_id}>
-        <div className="menu-item-content">
-          <div className="menu-item-heading">
-            <h3>{product.name}</h3>
-            <span className="menu-item-price">
-              {Number(product.price).toFixed(2)} €
-            </span>
-          </div>
+    return (
+      <div className={items.length > 3 ? "menu-products-scroll" : ""}>
+        {items.map((product) => (
+          <article className="menu-item" key={product.product_id}>
+            <div className="menu-item-content">
+              <div className="menu-item-heading">
+                <h3>{product.name}</h3>
+                <span className="menu-item-price">
+                  {Number(product.price).toFixed(2)} €
+                </span>
+              </div>
 
-          {product.menu_type === "daily" && (
-            <span className="menu-item-type">Daily</span>
-          )}
+              {product.menu_type === "daily" && (
+                <span className="menu-item-type">Daily</span>
+              )}
 
-          {product.menu_type === "weekly_special" && (
-            <span className="menu-item-type">Weekly special</span>
-          )}
+              {product.menu_type === "weekly_special" && (
+                <span className="menu-item-type">Weekly special</span>
+              )}
 
-          {product.description && <p>{product.description}</p>}
+              {product.description && <p>{product.description}</p>}
 
-          {product.dietary_info && (
-            <p className="menu-item-extra">
-              <strong>Dietary info:</strong> {product.dietary_info}
-            </p>
-          )}
+              {product.dietary_info && (
+                <p className="menu-item-extra">
+                  <strong>Dietary info:</strong> {product.dietary_info}
+                </p>
+              )}
 
-          {product.allergens?.length > 0 && (
-            <p className="menu-item-extra">
-              <strong>Allergens:</strong>{" "}
-              {product.allergens.map((allergen) => allergen.name).join(", ")}
-            </p>
-          )}
-        </div>
-      </article>
-    ));
+              {product.allergens?.length > 0 && (
+                <p className="menu-item-extra">
+                  <strong>Allergens:</strong>{" "}
+                  {product.allergens
+                    .map((allergen) => allergen.name)
+                    .join(", ")}
+                </p>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    );
   };
 
   return (

@@ -1,0 +1,70 @@
+.admin-feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admin-feedback-card {
+  padding: 22px;
+  background-color: #fffaf4;
+  border: 1px solid rgb(203, 182, 142);
+  border-radius: 20px;
+}
+
+.admin-feedback-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.admin-feedback-header h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: #514437;
+}
+
+.admin-feedback-email {
+  color: #75604c;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.admin-feedback-email:hover {
+  text-decoration: underline;
+}
+
+.admin-feedback-date {
+  color: #81776d;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.admin-feedback-message {
+  margin: 0;
+  color: #514437;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .admin-feedback-card {
+    padding: 16px;
+  }
+
+  .admin-feedback-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .admin-feedback-header h3 {
+    font-size: 16px;
+  }
+
+  .admin-feedback-message {
+    font-size: 14px;
+  }
+}

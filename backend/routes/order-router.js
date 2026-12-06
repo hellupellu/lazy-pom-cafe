@@ -2,6 +2,7 @@ import express from "express";
 import { body, param, query } from "express-validator";
 import {
   postOrder,
+  getMyOrders,
   getOrders,
   getOrderCounts,
   patchOrderStatus,
@@ -9,6 +10,7 @@ import {
 } from "../controllers/order-controller.js";
 import {
   authenticateToken,
+  optionalAuthenticateToken,
   requireAdmin,
 } from "../middlewares/authentication.js";
 import { validationErrors } from "../middlewares/error-handlers.js";
@@ -28,6 +30,7 @@ const pickupTimes = [
 
 orderRouter.post(
   "/",
+  optionalAuthenticateToken,
   body("name").trim().notEmpty().isLength({ max: 100 }),
   body("phone").trim().notEmpty().isLength({ max: 20 }),
   body("pickupDate").matches(/^\d{4}-\d{2}-\d{2}$/),
@@ -44,6 +47,7 @@ orderRouter.post(
 );
 
 const STATUSES = ["new", "ready", "collected", "cancelled"];
+'orderRouter.get("/my", authenticateToken, getMyOrders);
 
 orderRouter.get(
   "/",

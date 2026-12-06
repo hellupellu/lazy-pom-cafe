@@ -19,6 +19,14 @@ const authenticateToken = (req, res, next) => {
   }
 };
 
+const optionalAuthenticateToken = (req, res, next) => {
+  if (!req.headers.authorization) {
+    return next();
+  }
+
+  authenticateToken(req, res, next);
+};
+
 const requireAdmin = (req, res, next) => {
   if (res.locals.user?.role !== "admin") {
     const error = new Error("Admin rights required");
@@ -28,4 +36,4 @@ const requireAdmin = (req, res, next) => {
   next();
 };
 
-export { authenticateToken, requireAdmin };
+export { authenticateToken, optionalAuthenticateToken, requireAdmin };

@@ -1,6 +1,13 @@
 import promisePool from "../utils/database.js";
 
-const createOrder = async ({ name, phone, pickupDate, pickupTime, items }) => {
+const createOrder = async ({
+  name,
+  phone,
+  pickupDate,
+  pickupTime,
+  items,
+  userId = null,
+}) => {
   const connection = await promisePool.getConnection();
 
   try {
@@ -35,9 +42,9 @@ const createOrder = async ({ name, phone, pickupDate, pickupTime, items }) => {
     const pickupDateTime = `${pickupDate} ${pickupTime.slice(0, 5)}:00`;
 
     const [result] = await connection.execute(
-      `INSERT INTO Orders (pickup_phone, total_price, pickup_time, pickup_name)
-       VALUES (?, ?, ?, ?)`,
-      [phone, totalPrice, pickupDateTime, name],
+      `INSERT INTO Orders (pickup_phone, total_price, pickup_time, pickup_name, user_id)
+       VALUES (?, ?, ?, ?, ?)`,
+      [phone, totalPrice, pickupDateTime, name, userId],
     );
 
     for (const item of orderItems) {
@@ -76,6 +83,40 @@ const listOrders = async (status) => {
      FROM OrderItems oi
      JOIN Products p ON p.product_id = oi.product_id
      ORDER BY oi.order_item_id`,
+  );
+
+  return orders.map((order) => ({
+    ...order,
+    total_price: Number(order.total_price),
+    items: items
+      .filter((item) => item.order_id === order.order_id)
+      .map((item) => ({
+        product_id: item.product_id,
+        name: item.name,
+        quantity: item.quantity,
+        price_at_order: Number(item.price_at_order),
+      })),
+  }));
+};
+
+const listMyOrders = async (userId) => {
+  const [orders] = await promisePool.execute(
+    "SELECT * FROM Orders WHERE user_id = ? ORDER BY order_time DESC",
+    [userId],
+  );
+
+  if (orders.length === 0) {
+    return [];
+  }
+
+  const [items] = await promisePool.execute(
+    `SELECT oi.order_id, oi.quantity, oi.price_at_order, p.product_id, p.name
+     FROM OrderItems oi
+     JOIN Orders o ON o.order_id = oi.order_id
+     JOIN Products p ON p.product_id = oi.product_id
+     WHERE o.user_id = ?
+     ORDER BY oi.order_item_id`,
+    [userId],
   );
 
   return orders.map((order) => ({
@@ -141,4 +182,5 @@ export {
   countOrdersByStatus,
   changeOrderStatus,
   listTopProducts,
+  listMyOrders,
 };

@@ -1,6 +1,7 @@
 import {
   createOrder,
   listOrders,
+  listMyOrders,
   countOrdersByStatus,
   changeOrderStatus,
   listTopProducts,
@@ -22,9 +23,20 @@ const postOrder = async (req, res, next) => {
       return next(error);
     }
 
-    const order = await createOrder(req.body);
+    const userId =
+      res.locals.user?.role === "customer" ? res.locals.user.user_id : null;
+
+    const order = await createOrder({ ...req.body, userId });
 
     res.status(201).json(order);
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getMyOrders = async (req, res, next) => {
+  try {
+    res.json(await listMyOrders(res.locals.user.user_id));
   } catch (error) {
     next(error);
   }
@@ -75,4 +87,5 @@ export {
   getOrderCounts,
   patchOrderStatus,
   getTopProducts,
+  getMyOrders,
 };

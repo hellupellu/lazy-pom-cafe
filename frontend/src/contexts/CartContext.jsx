@@ -114,6 +114,13 @@ const CartProvider = ({ children }) => {
     setCartItems([]);
   };
 
+  const logoutCart = () => {
+    localStorage.removeItem("customerToken");
+    localStorage.removeItem("customerId");
+    sessionStorage.removeItem("lazyPomCart");
+    setCartItems([]);
+  };
+
   return (
     <CartContext.Provider
       value={{
@@ -123,6 +130,7 @@ const CartProvider = ({ children }) => {
         removeFromCart,
         clearCart,
         loginCart,
+        logoutCart,
       }}
     >
       {children}

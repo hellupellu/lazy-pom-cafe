@@ -12,7 +12,7 @@ const statusLabels = {
 
 function Profile() {
   const navigate = useNavigate();
-  const { clearCart } = useCartContext();
+  const { logoutCart } = useCartContext();
 
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
@@ -140,9 +140,7 @@ function Profile() {
   };
 
   const handleLogout = () => {
-    clearCart();
-    localStorage.removeItem("customerToken");
-    localStorage.removeItem("customerId");
+    logoutCart();
     navigate("/login");
   };
 

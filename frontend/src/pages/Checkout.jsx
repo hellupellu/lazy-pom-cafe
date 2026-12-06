@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useCartContext } from "../hooks/contextHooks";
 import "./Checkout.css";
@@ -17,6 +17,38 @@ function Checkout() {
 
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const loadCustomerDetails = async () => {
+      const token = localStorage.getItem("customerToken");
+
+      if (!token) {
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/v1/auth/me", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to load customer details");
+        }
+
+        const data = await response.json();
+
+        setName(data.user.name || "");
+        setEmail(data.user.email || "");
+        setPhone(data.user.phone_number || "");
+      } catch (error) {
+        console.log(error.message);
+      }
+    };
+
+    loadCustomerDetails();
+  }, []);
 
   const today = new Date();
 

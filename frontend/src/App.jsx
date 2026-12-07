@@ -20,6 +20,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AdminProducts from "./pages/AdminProducts";
 import AdminOrders from "./pages/AdminOrders";
 import AdminFeedbacks from "./pages/AdminFeedbacks";
+import AdminGallery from "./pages/AdminGallery";
 
 import { CartProvider } from "./contexts/CartContext";
 
@@ -138,6 +139,7 @@ function App() {
         >
           <Route index element={<AdminDashboard />} />
           <Route path="products" element={<AdminProducts />} />
+          <Route path="gallery" element={<AdminGallery />} />
           <Route path="orders" element={<AdminOrders />} />
           <Route path="feedbacks" element={<AdminFeedbacks />} />
         </Route>

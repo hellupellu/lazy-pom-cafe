@@ -1,8 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import fetchData from "../utils/fetchData";
 import "./Gallery.css";
 
 function Gallery() {
   const [selectedImage, setSelectedImage] = useState(null);
+
+  const [images, setImages] = useState([
+    { image_id: 1, image_url: "/dog1.jpg" },
+    { image_id: 2, image_url: "/dog2.jpg" },
+    { image_id: 3, image_url: "/dog3.jpg" },
+    { image_id: 4, image_url: "/dog4.jpg" },
+  ]);
+
+  useEffect(() => {
+    fetchData("/gallery")
+      .then(setImages)
+      .catch((error) => console.log(error));
+  }, []);
 
   return (
     <section className="gallery" id="gallery">
@@ -10,21 +24,14 @@ function Gallery() {
       <p className="gallery-subtitle">Meet our paw-some regulars!</p>
 
       <div className="gallery-container">
-        <button onClick={() => setSelectedImage("/dog1.jpg")}>
-          <img src="/dog1.jpg" alt="One of our furry regulars" />
-        </button>
-
-        <button onClick={() => setSelectedImage("/dog2.jpg")}>
-          <img src="/dog2.jpg" alt="One of our furry regulars" />
-        </button>
-
-        <button onClick={() => setSelectedImage("/dog3.jpg")}>
-          <img src="/dog3.jpg" alt="One of our furry regulars" />
-        </button>
-
-        <button onClick={() => setSelectedImage("/dog4.jpg")}>
-          <img src="/dog4.jpg" alt="One of our furry regulars" />
-        </button>
+        {images.map((image) => (
+          <button
+            key={image.image_id}
+            onClick={() => setSelectedImage(image.image_url)}
+          >
+            <img src={image.image_url} alt="One of our furry regulars" />
+          </button>
+        ))}
       </div>
 
       <div className="gallery-invitation">

@@ -30,6 +30,9 @@ const Admin = () => {
         <NavLink to="/admin/products" className="admin-link">
           Products
         </NavLink>
+        <NavLink to="/admin/gallery" className="admin-link">
+          Gallery
+        </NavLink>
         <NavLink to="/admin/orders" className="admin-link">
           Orders
         </NavLink>

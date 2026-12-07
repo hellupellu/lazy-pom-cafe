@@ -26,6 +26,14 @@ const AdminGallery = () => {
     };
   }, [preview]);
 
+  useEffect(() => {
+    if (editing) {
+      document.getElementById("gallery-edit")?.scrollIntoView({
+        behavior: "smooth",
+      });
+    }
+  }, [editing]);
+
   const handleEdit = (image) => {
     setEditing(image);
     setSelectedFile(null);
@@ -161,7 +169,7 @@ const AdminGallery = () => {
       </section>
 
       {editing && (
-        <section className="admin-panel">
+        <section className="admin-panel" id="gallery-edit">
           <form className="admin-form" onSubmit={handleSave}>
             <h2>Change gallery image {editing.image_id}</h2>
 

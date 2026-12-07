@@ -5,7 +5,12 @@ function Footer() {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-logo">
-          <img src="/lazypomlogo.png" alt="Lazy Pom Cafe logo" />
+          <img
+            src="/lazypomlogo.png"
+            alt="Lazy Pom Cafe logo"
+            width="159"
+            height="193"
+          />
         </div>
 
         <div className="footer-links">

@@ -29,7 +29,11 @@ function Gallery() {
             key={image.image_id}
             onClick={() => setSelectedImage(image.image_url)}
           >
-            <img src={image.image_url} alt="One of our furry regulars" />
+            <img
+              src={image.image_url}
+              alt="One of our furry regulars"
+              loading="lazy"
+            />
           </button>
         ))}
       </div>

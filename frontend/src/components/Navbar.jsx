@@ -61,7 +61,12 @@ const Navbar = () => {
           className="navbar-logo"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          <img src={logo} alt="Lazy Pom Cafe logo"></img>
+          <img
+            src={logo}
+            alt="Lazy Pom Cafe logo"
+            width="159"
+            height="193"
+          ></img>
         </Link>
 
         <button

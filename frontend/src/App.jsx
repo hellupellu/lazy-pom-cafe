@@ -36,7 +36,7 @@ function ScrollToTop() {
 const PublicLayout = ({ children }) => (
   <>
     <Navbar />
-    {children}
+    <main>{children}</main>
     <Footer />
   </>
 );

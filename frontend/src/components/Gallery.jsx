@@ -28,7 +28,7 @@ function Gallery() {
       </div>
 
       <div className="gallery-invitation">
-        <h4>Want to be featured in our gallery?</h4>
+        <h3>Want to be featured in our gallery?</h3>
         <p>
           {" "}
           We'd love to have your furry friend! Just give one of our staff

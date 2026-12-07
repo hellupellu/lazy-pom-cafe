@@ -12,7 +12,7 @@
 
 .gallery-subtitle {
   font-size: 16px;
-  color: #756d65;
+  color: #665849;
   margin: 0 0 30px;
 }
 
@@ -106,7 +106,7 @@
   border-radius: 20px;
 }
 
-.gallery-invitation h4 {
+.gallery-invitation h3 {
   font-size: 17px;
   color: #514437;
   margin: 10px 0 12px;
@@ -114,14 +114,14 @@
 
 .gallery-invitation p {
   font-size: 15px;
-  color: #756d65;
+  color: #665849;
   line-height: 1.6;
   margin: 0 0 12px;
 }
 
 .gallery-invitation span {
   font-size: 14px;
-  color: #75604c;
+  color: #665849;
   font-style: italic;
 }
 
@@ -131,7 +131,7 @@
     margin-top: 30px;
   }
 
-  .gallery-invitation h4 {
+  .gallery-invitation h3 {
     font-size: 17px;
   }
 

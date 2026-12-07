@@ -41,7 +41,7 @@
 }
 
 .location-info p {
-  color: #756d65;
+  color: #665849;
   font-size: 15px;
   margin: 8px 0;
 }
@@ -76,7 +76,7 @@
 }
 
 .location-departures p {
-  color: #756d65;
+  color: #665849;
 }
 
 .departure-item {
@@ -109,7 +109,7 @@
 
 .departure-item span:last-child {
   grid-column: 2 / 4;
-  color: #756d65;
+  color: #665849;
   font-size: 13px;
 }
 

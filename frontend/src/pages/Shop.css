@@ -29,7 +29,7 @@
 }
 
 .shop-banner p {
-  color: #756d65;
+  color: #665849;
   line-height: 1.5;
   margin: 0;
 }
@@ -57,7 +57,7 @@
 .shop-info p {
   margin: 0;
   line-height: 1.5;
-  color: #756d65;
+  color: #665849;
 }
 
 .shop-info h2 {
@@ -262,7 +262,7 @@
 
 .shop-card-extra {
   margin: 8px 0;
-  color: #81776d;
+  color: #665849;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -482,7 +482,7 @@
 }
 
 .shop-old-price {
-  color: #81776d;
+  color: #665849;
   text-decoration: line-through;
   font-size: 13px;
 }

@@ -1,5 +1,9 @@
 import promisePool from "../utils/database.js";
 
+/** Add allergens to products.
+ * @param {Array} products - The products to add allergens to.
+ * @returns {Promise<Array>} - Returns the products with allergens added.
+ */
 const withAllergens = async (products) => {
   if (products.length === 0) {
     return [];
@@ -19,6 +23,10 @@ const withAllergens = async (products) => {
   }));
 };
 
+/** Get all visible products or include hidden ones.
+ * @param {boolean} includeHidden - Whether to include hidden products.
+ * @returns {Promise<Array>} - Returns the list of products.
+ */
 const listAllProducts = async (includeHidden = false) => {
   const sql = includeHidden
     ? "SELECT * FROM Products ORDER BY product_id"
@@ -28,6 +36,10 @@ const listAllProducts = async (includeHidden = false) => {
   return withAllergens(rows);
 };
 
+/** Find a visible product by its ID.
+ * @param {number} id - The ID of the product to find.
+ * @returns {Promise<Object|boolean>} - Returns the product object if found, otherwise returns false.
+ */
 const findProductById = async (id) => {
   const [rows] = await promisePool.execute(
     "SELECT * FROM Products WHERE product_id = ? AND is_visible = 1",
@@ -40,8 +52,17 @@ const findProductById = async (id) => {
   return product;
 };
 
+/**
+ * Convert falsy values to null.
+ * @param {*} value - The value to check.
+ * @returns {*} The original value or null.
+ */
 const orNull = (value) => (value ? value : null);
 
+/** Add a new product and its allergens.
+ * @param {Object} product - The product to add.
+ * @returns {Promise<Object>} - Returns the newly added product's ID.
+ */
 const addProduct = async (product) => {
   const connection = await promisePool.getConnection();
   try {
@@ -82,6 +103,11 @@ const addProduct = async (product) => {
   }
 };
 
+/** Update a product and its allergens.
+ * @param {number} id - The ID of the product to update.
+ * @param {Object} product - The updated product data.
+ * @returns {Promise<Object|boolean>} - Returns a success message if updated, otherwise returns false.
+ */
 const modifyProduct = async (id, product) => {
   const connection = await promisePool.getConnection();
   try {
@@ -128,6 +154,11 @@ const modifyProduct = async (id, product) => {
   }
 };
 
+/** Show or hide a product.
+ * @param {number} id - The ID of the product to update.
+ * @param {boolean} isVisible - Whether the product should be visible.
+ * @returns {Promise<Object|boolean>} - Returns a success message if updated, otherwise returns false.
+ */
 const setProductVisibility = async (id, isVisible) => {
   const [result] = await promisePool.execute(
     "UPDATE Products SET is_visible = ? WHERE product_id = ?",
@@ -141,6 +172,10 @@ const setProductVisibility = async (id, isVisible) => {
   return { message: "success" };
 };
 
+/** Delete a product.
+ * @param {number} id - The ID of the product to delete.
+ * @returns {Promise<Object|boolean>} - Returns a success message if deleted, otherwise returns false.
+ */
 const removeProduct = async (id) => {
   const [result] = await promisePool.execute(
     "DELETE FROM Products WHERE product_id = ?",

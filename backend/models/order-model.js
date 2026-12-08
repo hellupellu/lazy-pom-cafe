@@ -1,5 +1,16 @@
 import promisePool from "../utils/database.js";
 
+/**
+ * Create a new order and save its products to the database.
+ * @param {Object} orderData - The order information.
+ * @param {string} orderData.name - The customer's name.
+ * @param {string} orderData.phone - The customer's phone number.
+ * @param {string} orderData.pickupDate - The pickup date.
+ * @param {string} orderData.pickupTime - The pickup time.
+ * @param {Array} orderData.items - The ordered products and quantities.
+ * @param {number|null} [orderData.userId=null] - The user ID, or null for guest orders.
+ * @returns {Promise<Object>} The new order ID and total price.
+ */
 const createOrder = async ({
   name,
   phone,
@@ -66,6 +77,10 @@ const createOrder = async ({
   }
 };
 
+/** Get all orders and their products.
+ * @param {string} [status] - Optional status to filter orders.
+ * @returns {Promise<Array>} - Returns the list of orders with their products.
+ */
 const listOrders = async (status) => {
   const [orders] = status
     ? await promisePool.execute(
@@ -99,6 +114,10 @@ const listOrders = async (status) => {
   }));
 };
 
+/** Get all orders for a specific user.
+ * @param {number} userId - The ID of the user.
+ * @returns {Promise<Array>} - Returns the list of orders for the user with their products.
+ */
 const listMyOrders = async (userId) => {
   const [orders] = await promisePool.execute(
     "SELECT * FROM Orders WHERE user_id = ? ORDER BY order_time DESC",
@@ -133,6 +152,9 @@ const listMyOrders = async (userId) => {
   }));
 };
 
+/** Count orders by status.
+ * @returns {Promise<Object>} - Returns an object with counts of orders by status.
+ */
 const countOrdersByStatus = async () => {
   const [rows] = await promisePool.query(
     "SELECT status, COUNT(*) AS count FROM Orders GROUP BY status",
@@ -144,6 +166,11 @@ const countOrdersByStatus = async () => {
   return counts;
 };
 
+/** Update the status of an order.
+ * @param {number} id - The ID of the order to update.
+ * @param {string} status - The new status for the order.
+ * @returns {Promise<Object|boolean>} - Returns a success message if updated, otherwise returns false.
+ */
 const changeOrderStatus = async (id, status) => {
   const [result] = await promisePool.execute(
     "UPDATE Orders SET status = ? WHERE order_id = ?",
@@ -155,6 +182,10 @@ const changeOrderStatus = async (id, status) => {
   return { message: "success" };
 };
 
+/** Get the top-selling products and their total sales.
+ * @param {number} [limit=5] - The maximum number of top products to return.
+ * @returns {Promise<Array>} - Returns the list of top products with their total quantity sold and total sales.
+ */
 const listTopProducts = async (limit = 5) => {
   const [rows] = await promisePool.query(
     `SELECT p.product_id, p.name, p.category,

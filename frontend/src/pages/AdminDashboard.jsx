@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { useOrderCounts, useTopProducts } from "../hooks/orderHooks";
 import { useProducts } from "../hooks/productHooks";
 
+/** Show order statistics and the most ordered products. */
 const AdminDashboard = () => {
   const { products, loading } = useProducts(true);
   const counts = useOrderCounts();

@@ -10,6 +10,7 @@ const statusLabels = {
   cancelled: "Cancelled",
 };
 
+/** Show the user's profile information and order history. */
 function Profile() {
   const navigate = useNavigate();
   const { logoutCart } = useCartContext();
@@ -28,6 +29,7 @@ function Profile() {
     phone_number: "",
   });
 
+  /** Load the user's profile information and order history. */
   useEffect(() => {
     const loadProfile = async () => {
       const token = localStorage.getItem("customerToken");
@@ -87,6 +89,9 @@ function Profile() {
     loadProfile();
   }, []);
 
+  /** Update the form inputs when they change.
+   * @param {Object} event - The input change event.
+   */
   const handleChange = (event) => {
     setInputs({
       ...inputs,
@@ -94,11 +99,13 @@ function Profile() {
     });
   };
 
+  /** Open the profile editing form. */
   const handleEdit = () => {
     setError("");
     setIsEditing(true);
   };
 
+  /** Cancel the profile editing form and restore the original information. */
   const handleCancel = () => {
     setInputs({
       name: user.name,
@@ -110,6 +117,9 @@ function Profile() {
     setError("");
   };
 
+  /** Save the updated profile information.
+   * @param {Object} event - The form submission event.
+   */
   const handleSave = async (event) => {
     event.preventDefault();
     setError("");
@@ -140,6 +150,7 @@ function Profile() {
     }
   };
 
+  /** Log out the user and go to the login page. */
   const handleLogout = () => {
     logoutCart();
     navigate("/login");

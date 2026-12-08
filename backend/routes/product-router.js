@@ -42,8 +42,26 @@ const productRules = [
   body("allergens.*").isInt({ min: 1 }).toInt(),
 ];
 
+/**
+ * @api {get} /api/v1/products/admin Get all products for admin
+ * @apiName GetAdminProducts
+ * @apiGroup Products
+ * @apiPermission admin
+ * @apiHeader {String} Authorization Bearer admin token.
+ * @apiDescription Get all products, including hidden products.
+ */
 productRouter.get("/admin", authenticateToken, requireAdmin, getAdminProducts);
 
+/**
+ * @api {patch} /api/v1/products/:id/visibility Change product visibility
+ * @apiName ChangeProductVisibility
+ * @apiGroup Products
+ * @apiPermission admin
+ * @apiHeader {String} Authorization Bearer admin token.
+ * @apiParam {Number} id Product ID.
+ * @apiBody {Boolean} is_visible New visibility status.
+ * @apiSuccess {String} message Success message.
+ */
 productRouter.patch(
   "/:id/visibility",
   authenticateToken,
@@ -54,6 +72,30 @@ productRouter.patch(
   patchProductVisibility,
 );
 
+/**
+ * @api {get} /api/v1/products Get visible products
+ * @apiName GetProducts
+ * @apiGroup Products
+ * @apiDescription Get all visible products with allergen information.
+ */
+/**
+ * @api {post} /api/v1/products Add a product
+ * @apiName AddProduct
+ * @apiGroup Products
+ * @apiPermission admin
+ * @apiHeader {String} Authorization Bearer admin token.
+ * @apiBody {String} name Product name.
+ * @apiBody {Number} price Product price.
+ * @apiBody {String} menu_type Product menu type.
+ * @apiBody {String} category Product category.
+ * @apiBody {Number} [original_price] Original price for deals.
+ * @apiBody {String} [description] Product description.
+ * @apiBody {String} [dietary_info] Dietary information.
+ * @apiBody {String} [image_url] Product image URL.
+ * @apiBody {Number[]} [allergens] Allergen IDs.
+ * @apiSuccess {String} message Success message.
+ * @apiSuccess {Number} product_id New product ID.
+ */
 productRouter
   .route("/")
   .get(getProducts)
@@ -65,6 +107,16 @@ productRouter
     postProduct,
   );
 
+/**
+ * @api {post} /api/v1/products/upload Upload a product image
+ * @apiName UploadProductImage
+ * @apiGroup Products
+ * @apiPermission admin
+ * @apiHeader {String} Authorization Bearer admin token.
+ * @apiBody {File} image JPG, PNG or WebP image, maximum 5 MB.
+ * @apiSuccess {String} message Success message.
+ * @apiSuccess {String} image_url Uploaded image URL.
+ */
 productRouter.post(
   "/upload",
   authenticateToken,
@@ -73,6 +125,40 @@ productRouter.post(
   postProductImage,
 );
 
+/**
+ * @api {get} /api/v1/products/:id Get a product
+ * @apiName GetProductById
+ * @apiGroup Products
+ * @apiParam {Number} id Product ID.
+ * @apiDescription Get one visible product by its ID.
+ */
+/**
+ * @api {put} /api/v1/products/:id Update a product
+ * @apiName UpdateProduct
+ * @apiGroup Products
+ * @apiPermission admin
+ * @apiHeader {String} Authorization Bearer admin token.
+ * @apiParam {Number} id Product ID.
+ * @apiBody {String} name Product name.
+ * @apiBody {Number} price Product price.
+ * @apiBody {String} menu_type Product menu type.
+ * @apiBody {String} category Product category.
+ * @apiBody {Number} [original_price] Original price for deals.
+ * @apiBody {String} [description] Product description.
+ * @apiBody {String} [dietary_info] Dietary information.
+ * @apiBody {String} [image_url] Product image URL.
+ * @apiBody {Number[]} [allergens] Allergen IDs.
+ * @apiSuccess {String} message Success message.
+ */
+/**
+ * @api {delete} /api/v1/products/:id Delete a product
+ * @apiName DeleteProduct
+ * @apiGroup Products
+ * @apiPermission admin
+ * @apiHeader {String} Authorization Bearer admin token.
+ * @apiParam {Number} id Product ID.
+ * @apiSuccess {String} message Success message.
+ */
 productRouter
   .route("/:id")
   .get(idRule, validationErrors, getProductById)

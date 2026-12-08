@@ -1,11 +1,12 @@
-// Erza - Admin sivu (layout: sidebar + content)
 import { NavLink, Outlet, useNavigate, Link } from "react-router";
 import { logoutAdmin } from "../utils/adminAuth";
 import "./Admin.css";
 
+/** Show the admin page layout and navigation. */
 const Admin = () => {
   const navigate = useNavigate();
 
+  /** Log out the admin user and go to the homepage. */
   const handleLogout = () => {
     logoutAdmin();
     navigate("/");

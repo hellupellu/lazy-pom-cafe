@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import "./Login.css";
 import { useCartContext } from "../hooks/contextHooks";
 
+/** Show the login form for customers and admin. */
 function Login() {
   const navigate = useNavigate();
   const { loginCart } = useCartContext();
@@ -14,6 +15,9 @@ function Login() {
 
   const [error, setError] = useState("");
 
+  /** Update the input values when they change.
+   * @param {Object} event - The input change event.
+   */
   const handleChange = (event) => {
     setInputs({
       ...inputs,
@@ -21,6 +25,9 @@ function Login() {
     });
   };
 
+  /** Log in the user and save their token.
+   * @param {Object} event - The form submission event.
+   */
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
@@ -44,6 +51,7 @@ function Login() {
         localStorage.setItem("adminToken", data.token);
         navigate("/admin");
       } else if (data.user.role === "customer") {
+        localStorage.removeItem("adminToken");
         localStorage.setItem("customerToken", data.token);
         loginCart(data.user.user_id);
         navigate("/");

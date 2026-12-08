@@ -1,6 +1,7 @@
 import "dotenv/config";
 import jwt from "jsonwebtoken";
 
+/** Verify the user's token and save their information. */
 const authenticateToken = (req, res, next) => {
   const authHeader = req.headers["authorization"];
   const token = authHeader && authHeader.split(" ")[1];
@@ -19,6 +20,7 @@ const authenticateToken = (req, res, next) => {
   }
 };
 
+/** Check the token only if one is provided. */
 const optionalAuthenticateToken = (req, res, next) => {
   if (!req.headers.authorization) {
     return next();
@@ -27,6 +29,7 @@ const optionalAuthenticateToken = (req, res, next) => {
   authenticateToken(req, res, next);
 };
 
+/** Allow access only to admin users. */
 const requireAdmin = (req, res, next) => {
   if (res.locals.user?.role !== "admin") {
     const error = new Error("Admin rights required");

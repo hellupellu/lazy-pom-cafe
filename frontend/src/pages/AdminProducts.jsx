@@ -2,11 +2,20 @@ import { useState } from "react";
 import ProductForm from "../components/ProductForm";
 import { useAllergens, useProducts } from "../hooks/productHooks";
 
+/** Format the menu type for display.¨
+ * @param {string} type - The product menu type.
+ * @returns {string} The formatted menu type.
+ */
 const formatMenuType = (type) =>
-  type === "weekly_special" ? "Weekly special" : type;
+  type === "daily" ? "Deal" : type === "regular" ? "Regular" : type;
 
+/** Format the product category for display.
+ * @param {string} category - The product category.
+ * @returns {string} The formatted category.
+ */
 const formatCategory = (category) => category.replace("_", " ");
 
+/** Manage products on the admin page. */
 const AdminProducts = () => {
   const {
     products,
@@ -22,8 +31,15 @@ const AdminProducts = () => {
   const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState({ text: "", type: "success" });
 
+  /** Show a success or error message.
+   * @param {string} text - The message to display.
+   * @param {string} [type="success"] - The message type.
+   */
   const showMessage = (text, type = "success") => setMessage({ text, type });
 
+  /** Add a new product or update an existing one.
+   * @param {Object} values - The product values from the form.
+   */
   const handleSave = async (values) => {
     if (editing) {
       await updateProduct(editing.product_id, values);
@@ -37,6 +53,9 @@ const AdminProducts = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  /** Toggle the visibility of a product.
+   * @param {Object} product - The product to toggle visibility for.
+   */
   const handleVisibility = async (product) => {
     try {
       await toggleProductVisibility(product.product_id, !product.is_visible);
@@ -48,6 +67,9 @@ const AdminProducts = () => {
     }
   };
 
+  /** Delete a product after confirmation.
+   * @param {Object} product - The product to delete.
+   */
   const handleDelete = async (product) => {
     if (!window.confirm(`Delete "${product.name}"?`)) {
       return;
@@ -63,6 +85,9 @@ const AdminProducts = () => {
     }
   };
 
+  /** Open the form to edit a product.
+   * @param {Object} product - The product to edit.
+   */
   const handleEdit = (product) => {
     setEditing(product);
     setMessage({ text: "", type: "success" });

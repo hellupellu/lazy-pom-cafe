@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import "./Register.css";
 
+/** Show the registration form for new customers. */
 function Register() {
   const navigate = useNavigate();
 
@@ -13,6 +14,9 @@ function Register() {
 
   const [error, setError] = useState("");
 
+  /** Update the input values when they change.
+   * @param {object} event - The input change event.
+   */
   const handleChange = (event) => {
     setInputs({
       ...inputs,
@@ -20,6 +24,9 @@ function Register() {
     });
   };
 
+  /** Register the new user and go to login page.
+   * @param {object} event - The form submission event.
+   */
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");

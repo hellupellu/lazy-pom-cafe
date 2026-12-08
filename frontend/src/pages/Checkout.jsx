@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { useCartContext } from "../hooks/contextHooks";
 import "./Checkout.css";
 
+/** Manage the checkout process. */
 function Checkout() {
   const { cartItems, clearCart } = useCartContext();
   const navigate = useNavigate();
@@ -18,6 +19,7 @@ function Checkout() {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  /** Load customer details if the user is logged in. */
   useEffect(() => {
     const loadCustomerDetails = async () => {
       const token = localStorage.getItem("customerToken");
@@ -50,6 +52,7 @@ function Checkout() {
     loadCustomerDetails();
   }, []);
 
+  /** Get the current date for the pickup date selection. */
   const today = new Date();
 
   const todayString =
@@ -70,12 +73,14 @@ function Checkout() {
     "17:00–18:00",
   ];
 
+  /** Calculate the total price of the items in the shopping cart. */
   let totalPrice = 0;
 
   for (const item of cartItems) {
     totalPrice += item.price * item.quantity;
   }
 
+  /** Send the order for processing. */
   const placeOrder = async () => {
     setError("");
     setIsSubmitting(true);

@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 const MENU_TYPES = [
   { value: "regular", label: "Regular" },
-  { value: "daily", label: "Daily" },
-  { value: "weekly_special", label: "Weekly special" },
+  { value: "daily", label: "Deal" },
 ];
 
 const CATEGORIES = [
@@ -24,6 +23,14 @@ const emptyProduct = {
   allergens: [],
 };
 
+/** Show the form for adding or editing a product.
+ * @param {Object} props - component properties.
+ * @param {Object} [props.product] - product to edit, or undefined for a new product.
+ * @param {Array} props.allergens - list of allergens to choose from.
+ * @param {function} props.onSave - callback to save the product.
+ * @param {function} props.onCancel - callback to cancel editing.
+ * @param {function} props.uploadProductImage - callback to upload a product image.
+ */
 const ProductForm = ({
   product,
   allergens,
@@ -53,6 +60,7 @@ const ProductForm = ({
 
   const formRef = useRef(null);
 
+  /** Remove the old image preview when it changes. */
   useEffect(() => {
     return () => {
       if (preview.startsWith("blob:")) {
@@ -61,6 +69,9 @@ const ProductForm = ({
     };
   }, [preview]);
 
+  /** Check the selected image and show a preview.
+   * @param {Event} event - the file input change event.
+   */
   const handleImageChange = (event) => {
     const file = event.target.files[0];
 
@@ -85,10 +96,37 @@ const ProductForm = ({
     setPreview(URL.createObjectURL(file));
   };
 
+  /** Update form input values and adjust prices when the menu type changes.
+   * @param {Event} event - the input change event.
+   */
   const handleChange = (event) => {
-    setInputs({ ...inputs, [event.target.name]: event.target.value });
+    const name = event.target.name;
+    const value = event.target.value;
+
+    if (name === "menu_type") {
+      if (value === "daily") {
+        setInputs({
+          ...inputs,
+          menu_type: value,
+          original_price: inputs.price,
+          price: "",
+        });
+      } else {
+        setInputs({
+          ...inputs,
+          menu_type: value,
+          price: inputs.original_price || inputs.price,
+          original_price: "",
+        });
+      }
+    } else {
+      setInputs({ ...inputs, [name]: value });
+    }
   };
 
+  /** Add or remove an allergen from the selection.
+   * @param {number} id - the allergen ID to toggle.
+   */
   const handleAllergen = (id) => {
     const allergenIds = inputs.allergens.includes(id)
       ? inputs.allergens.filter((x) => x !== id)
@@ -96,6 +134,9 @@ const ProductForm = ({
     setInputs({ ...inputs, allergens: allergenIds });
   };
 
+  /** Save a new product or update an existing one.
+   * @param {Event} event - the form submission event.
+   */
   const handleSubmit = async (event) => {
     event.preventDefault();
     setSaving(true);
@@ -112,7 +153,7 @@ const ProductForm = ({
         ...inputs,
         price: Number(inputs.price),
         original_price:
-          inputs.original_price === "" ? null : Number(inputs.original_price),
+          inputs.menu_type === "daily" ? Number(inputs.original_price) : null,
         image_url: imageUrl,
       });
 
@@ -145,9 +186,41 @@ const ProductForm = ({
             required
           />
         </label>
+        <label htmlFor="menu_type">
+          Menu type
+          <select
+            id="menu_type"
+            name="menu_type"
+            value={inputs.menu_type}
+            onChange={handleChange}
+          >
+            {MENU_TYPES.map((m) => (
+              <option key={m.value} value={m.value}>
+                {m.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        {inputs.menu_type === "daily" && (
+          <label htmlFor="original_price">
+            Original price (€)
+            <input
+              id="original_price"
+              name="original_price"
+              type="number"
+              min="0"
+              max="9999.99"
+              step="0.01"
+              value={inputs.original_price}
+              onChange={handleChange}
+              required
+            />
+          </label>
+        )}
 
         <label htmlFor="price">
-          Price (€)
+          {inputs.menu_type === "daily" ? "Discounted price (€)" : "Price (€)"}
           <input
             id="price"
             name="price"
@@ -158,20 +231,6 @@ const ProductForm = ({
             value={inputs.price}
             onChange={handleChange}
             required
-          />
-        </label>
-
-        <label htmlFor="original_price">
-          Original price (€)
-          <input
-            id="original_price"
-            name="original_price"
-            type="number"
-            min="0"
-            max="9999.99"
-            step="0.01"
-            value={inputs.original_price}
-            onChange={handleChange}
           />
         </label>
 
@@ -186,22 +245,6 @@ const ProductForm = ({
             {CATEGORIES.map((c) => (
               <option key={c.value} value={c.value}>
                 {c.label}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label htmlFor="menu_type">
-          Menu type
-          <select
-            id="menu_type"
-            name="menu_type"
-            value={inputs.menu_type}
-            onChange={handleChange}
-          >
-            {MENU_TYPES.map((m) => (
-              <option key={m.value} value={m.value}>
-                {m.label}
               </option>
             ))}
           </select>

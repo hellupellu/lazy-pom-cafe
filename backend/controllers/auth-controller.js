@@ -8,6 +8,7 @@ import {
   updateUser,
 } from "../models/user-model.js";
 
+/** Log in a user and create a token. */
 const postLogin = async (req, res, next) => {
   try {
     if (!process.env.JWT_SECRET) {
@@ -36,6 +37,7 @@ const postLogin = async (req, res, next) => {
   }
 };
 
+/** Register a new user. */
 const postRegister = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
@@ -65,6 +67,7 @@ const postRegister = async (req, res, next) => {
   }
 };
 
+/** Get the logged in user's information. */
 const getMe = async (req, res, next) => {
   try {
     const user = await findUserById(res.locals.user.user_id);
@@ -79,6 +82,7 @@ const getMe = async (req, res, next) => {
   }
 };
 
+/** Update the logged in user's information. */
 const putMe = async (req, res, next) => {
   try {
     const { name, email, phone_number } = req.body;

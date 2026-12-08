@@ -1,5 +1,11 @@
 const API_URL = "/api/v1";
 
+/** Send API request to the backend and return the response data.
+ * @param {string} path - The API endpoint path (e.g., "/users").
+ * @param {Object} [options] - The fetch options (method, headers, body, etc.).
+ * @returns {Promise<object>} - The response data from the API.
+ * @throws {Error} - If the request fails or the response is not ok.
+ */
 const fetchData = async (path, options = {}) => {
   const token = localStorage.getItem("adminToken");
   const headers = { ...options.headers };

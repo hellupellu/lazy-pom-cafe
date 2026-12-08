@@ -3,6 +3,7 @@ import {
   updateGalleryImage,
 } from "../models/gallery-model.js";
 
+/** Get all gallery images. */
 const getGalleryImages = async (req, res, next) => {
   try {
     res.json(await listGalleryImages());
@@ -11,6 +12,7 @@ const getGalleryImages = async (req, res, next) => {
   }
 };
 
+/** Update a gallery image. */
 const putGalleryImage = async (req, res, next) => {
   try {
     const result = await updateGalleryImage(req.params.id, req.body.image_url);

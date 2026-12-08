@@ -5,8 +5,7 @@ import SideCart from "../components/SideCart";
 import "./Shop.css";
 import "./Product.css";
 
-// Helena - Yksittäisen tuotteen sivu
-
+/** Show the selected product and its details. */
 function Product() {
   const location = useLocation();
   const product = location.state?.product || location.state;
@@ -21,6 +20,7 @@ function Product() {
   const [isSideCartOpen, setIsSideCartOpen] = useState(false);
   const nextId = useRef(0);
 
+  /** Add the selected product to the cart and show a notification. */
   const handleAddToCart = () => {
     addToCart(product, quantity);
 
@@ -43,6 +43,7 @@ function Product() {
     );
   }
 
+  /** Calculate the total price based on the quantity. */
   const totalPrice = product.price * quantity;
 
   return (

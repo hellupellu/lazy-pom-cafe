@@ -2,9 +2,11 @@ import { Link } from "react-router";
 import { useCartContext } from "../hooks/contextHooks";
 import "./SideCart.css";
 
+/** Show the shopping cart in a side panel. */
 function SideCart({ isOpen, onClose }) {
   const { cartItems, changeQuantity, removeFromCart } = useCartContext();
 
+  /** Calculate the total price and quantity of all products. */
   let totalPrice = 0;
   let totalQuantity = 0;
 

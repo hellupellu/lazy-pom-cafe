@@ -4,6 +4,7 @@ import "./Location.css";
 import { useState, useEffect } from "react";
 import L from "leaflet";
 
+/** Show the location of the cafe on a map and nearby bus departures. */
 function Location() {
   const position = [60.25813, 24.84423];
 
@@ -11,6 +12,7 @@ function Location() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  /** Load nearby bus departures. */
   useEffect(() => {
     const getDepartures = async () => {
       try {
@@ -33,6 +35,7 @@ function Location() {
     getDepartures();
   }, []);
 
+  /** Create a custom map marker for the cafe. */
   const pomIcon = L.icon({
     iconUrl: "/pomlogo2.png",
     iconSize: [45, 45],

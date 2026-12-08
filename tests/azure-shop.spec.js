@@ -18,7 +18,11 @@ test("product details open from shop", async ({ page }) => {
   await page.locator(".shop-card").first().getByRole("link").click();
 
   await expect(page).toHaveURL(`${url}/product`);
-  await expect(page.getByRole("button", { name: "Add to cart" })).toBeVisible();
+  await expect(
+    page
+      .locator(".product-details")
+      .getByRole("button", { name: "Add to cart" }),
+  ).toBeVisible();
   await expect(page.getByRole("link", { name: "Back to shop" })).toBeVisible();
 });
 

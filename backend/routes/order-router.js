@@ -28,6 +28,22 @@ const pickupTimes = [
   "17:00–18:00",
 ];
 
+/**
+ * @api {post} /api/v1/orders Create an order
+ * @apiName CreateOrder
+ * @apiGroup Orders
+ * @apiDescription Create a pickup order as a guest or logged in customer.
+ * @apiHeader {String} [Authorization] Optional Bearer token.
+ * @apiBody {String} name Customer name.
+ * @apiBody {String} phone Customer phone number.
+ * @apiBody {String} pickupDate Pickup date in YYYY-MM-DD format.
+ * @apiBody {String} pickupTime Selected pickup time slot.
+ * @apiBody {Object[]} items Ordered products.
+ * @apiBody {Number} items.product_id Product ID.
+ * @apiBody {Number} items.quantity Product quantity, from 1 to 100.
+ * @apiSuccess {Number} orderId New order ID.
+ * @apiSuccess {Number} totalPrice Total order price.
+ */
 orderRouter.post(
   "/",
   optionalAuthenticateToken,
@@ -47,8 +63,26 @@ orderRouter.post(
 );
 
 const STATUSES = ["new", "ready", "collected", "cancelled"];
+
+/**
+ * @api {get} /api/v1/orders/my Get customer orders
+ * @apiName GetMyOrders
+ * @apiGroup Orders
+ * @apiPermission authenticated
+ * @apiHeader {String} Authorization Bearer token.
+ * @apiDescription Get the logged in customer's order history.
+ */
 orderRouter.get("/my", authenticateToken, getMyOrders);
 
+/**
+ * @api {get} /api/v1/orders Get all orders
+ * @apiName GetOrders
+ * @apiGroup Orders
+ * @apiPermission admin
+ * @apiHeader {String} Authorization Bearer admin token.
+ * @apiQuery {String} [status] Optional order status filter.
+ * @apiDescription Get customer orders for admin.
+ */
 orderRouter.get(
   "/",
   authenticateToken,
@@ -58,8 +92,25 @@ orderRouter.get(
   getOrders,
 );
 
+/**
+ * @api {get} /api/v1/orders/counts Get order counts
+ * @apiName GetOrderCounts
+ * @apiGroup Orders
+ * @apiPermission admin
+ * @apiHeader {String} Authorization Bearer admin token.
+ * @apiDescription Get the number of orders grouped by status.
+ */
 orderRouter.get("/counts", authenticateToken, requireAdmin, getOrderCounts);
 
+/**
+ * @api {get} /api/v1/orders/top-products Get top products
+ * @apiName GetTopProducts
+ * @apiGroup Orders
+ * @apiPermission admin
+ * @apiHeader {String} Authorization Bearer admin token.
+ * @apiQuery {Number} [limit=5] Maximum number of products, from 1 to 20.
+ * @apiDescription Get the most ordered products and their total sales.
+ */
 orderRouter.get(
   "/top-products",
   authenticateToken,
@@ -69,6 +120,16 @@ orderRouter.get(
   getTopProducts,
 );
 
+/**
+ * @api {patch} /api/v1/orders/:id/status Update order status
+ * @apiName UpdateOrderStatus
+ * @apiGroup Orders
+ * @apiPermission admin
+ * @apiHeader {String} Authorization Bearer admin token.
+ * @apiParam {Number} id Order ID.
+ * @apiBody {String} status New status: new, ready, collected or cancelled.
+ * @apiSuccess {String} message Success message.
+ */
 orderRouter.patch(
   "/:id/status",
   authenticateToken,

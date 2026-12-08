@@ -7,6 +7,7 @@ import {
   listTopProducts,
 } from "../models/order-model.js";
 
+/** Create a new order. */
 const postOrder = async (req, res, next) => {
   try {
     const { pickupDate, pickupTime } = req.body;
@@ -34,6 +35,7 @@ const postOrder = async (req, res, next) => {
   }
 };
 
+/** Get the orders for the logged in customer. */
 const getMyOrders = async (req, res, next) => {
   try {
     res.json(await listMyOrders(res.locals.user.user_id));
@@ -42,6 +44,7 @@ const getMyOrders = async (req, res, next) => {
   }
 };
 
+/** Get all orders. */
 const getOrders = async (req, res, next) => {
   try {
     res.json(await listOrders(req.query.status));
@@ -50,6 +53,7 @@ const getOrders = async (req, res, next) => {
   }
 };
 
+/** Get the number of orders by status. */
 const getOrderCounts = async (req, res, next) => {
   try {
     res.json(await countOrdersByStatus());
@@ -58,6 +62,7 @@ const getOrderCounts = async (req, res, next) => {
   }
 };
 
+/** Change the status of an order. */
 const patchOrderStatus = async (req, res, next) => {
   try {
     const result = await changeOrderStatus(req.params.id, req.body.status);
@@ -72,6 +77,7 @@ const patchOrderStatus = async (req, res, next) => {
   }
 };
 
+/** Get the most ordered products for admin to use. */
 const getTopProducts = async (req, res, next) => {
   try {
     const limit = Number(req.query.limit) || 5;

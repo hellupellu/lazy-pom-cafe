@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import fetchData from "../utils/fetchData";
 
+/** Show and manage gallery images on the admin page. */
 const AdminGallery = () => {
   const [images, setImages] = useState([]);
   const [editing, setEditing] = useState(null);
@@ -11,6 +12,7 @@ const AdminGallery = () => {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
+  /** Load all gallery images. */
   useEffect(() => {
     fetchData("/gallery")
       .then(setImages)
@@ -18,6 +20,7 @@ const AdminGallery = () => {
       .finally(() => setLoading(false));
   }, []);
 
+  /** Remove the old image preview when it changes. */
   useEffect(() => {
     return () => {
       if (preview.startsWith("blob:")) {
@@ -26,6 +29,7 @@ const AdminGallery = () => {
     };
   }, [preview]);
 
+  /** Scroll to the image editing form when it's opened. */
   useEffect(() => {
     if (editing) {
       document.getElementById("gallery-edit")?.scrollIntoView({
@@ -34,6 +38,9 @@ const AdminGallery = () => {
     }
   }, [editing]);
 
+  /** Open the form to edit a gallery image.
+   * @param {object} image - The gallery image to edit.
+   */
   const handleEdit = (image) => {
     setEditing(image);
     setSelectedFile(null);
@@ -42,6 +49,9 @@ const AdminGallery = () => {
     setMessage("");
   };
 
+  /** Check the selected image and show a preview.
+   * @param {object} event - The file input change event.
+   */
   const handleImageChange = (event) => {
     const file = event.target.files[0];
 
@@ -66,6 +76,7 @@ const AdminGallery = () => {
     setPreview(URL.createObjectURL(file));
   };
 
+  /** Cancel editing the gallery image. */
   const handleCancel = () => {
     setEditing(null);
     setSelectedFile(null);
@@ -73,6 +84,9 @@ const AdminGallery = () => {
     setError("");
   };
 
+  /** Upload and save the new gallery image.
+   * @param {object} event - The form submission event.
+   */
   const handleSave = async (event) => {
     event.preventDefault();
 

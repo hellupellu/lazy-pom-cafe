@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./Contact.css";
 
+/** Show the contact form. */
 function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -12,6 +13,9 @@ function Contact() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  /** Update the form input values.
+   * @param {Object} event - The input change event.
+   */
   const handleChange = (event) => {
     setFormData({
       ...formData,
@@ -19,6 +23,9 @@ function Contact() {
     });
   };
 
+  /** Send the customer's message to the backend.
+   * @param {Object} event - The form submission event.
+   */
   const handleSubmit = async (event) => {
     event.preventDefault();
 

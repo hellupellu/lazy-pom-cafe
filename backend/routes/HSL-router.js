@@ -3,6 +3,12 @@ import "dotenv/config";
 
 const hslRouter = express.Router();
 
+/**
+ * @api {get} /api/v1/hsl/departures Get nearby bus departures
+ * @apiName GetDepartures
+ * @apiGroup HSL
+ * @apiDescription Get the next six nearby bus departures using the Digitransit API.
+ */
 hslRouter.get("/departures", async (req, res) => {
   const query = `{
     stopsByRadius(lat: 60.25813, lon: 24.84423, radius: 700, first: 10) {

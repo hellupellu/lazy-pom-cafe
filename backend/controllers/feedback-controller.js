@@ -1,5 +1,6 @@
 import { createFeedback, listFeedbacks } from "../models/feedback-model.js";
 
+/** Submit a new feedback. */
 const postFeedback = async (req, res, next) => {
   try {
     const feedback = await createFeedback(req.body);
@@ -13,6 +14,7 @@ const postFeedback = async (req, res, next) => {
   }
 };
 
+/** Get all customer feedbacks for admin. */
 const getFeedbacks = async (req, res, next) => {
   try {
     const feedbacks = await listFeedbacks();

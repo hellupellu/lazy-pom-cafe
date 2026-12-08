@@ -10,18 +10,26 @@ const STATUSES = [
 
 const FILTERS = [{ value: "", label: "All" }, ...STATUSES];
 
-// "2026-12-01 23:39:49" -> "01.12. 23:39"
+/** Format the date and time for display.
+ * @param {string} dateTime - The pickup date and time.
+ * @returns {string} The formatted date and time.
+ */
 const formatTime = (dateTime) => {
   const [date, time] = dateTime.split(" ");
   const [, month, day] = date.split("-");
   return `${day}.${month}. ${time.slice(0, 5)}`;
 };
 
+/** Show and manage customer orders on the admin page. */
 const AdminOrders = () => {
   const [filter, setFilter] = useState("");
   const { orders, loading, error, changeStatus } = useOrders(filter);
   const [message, setMessage] = useState({ text: "", type: "success" });
 
+  /** Update the status of an order.
+   * @param {Object} order - The order to update.
+   * @param {string} status - The new status for the order.
+   */
   const handleStatus = async (order, status) => {
     try {
       await changeStatus(order.order_id, status);

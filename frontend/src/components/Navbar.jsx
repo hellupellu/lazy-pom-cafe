@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import "./Navbar.css";
+import { isAdminLoggedIn } from "../utils/adminAuth";
 
 const logo = "/lazypomlogo.png";
 
 const Navbar = () => {
+  useLocation();
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const isAdmin = !!localStorage.getItem("adminToken");
+  const isAdmin = isAdminLoggedIn();
   const isLoggedIn = !!localStorage.getItem("customerToken");
 
   useEffect(() => {

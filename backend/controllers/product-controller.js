@@ -7,6 +7,10 @@ import {
   setProductVisibility,
 } from "../models/product-model.js";
 
+/** Handle database errors that are related to products.
+ * @param {Error} error - The error object thrown by the database operation.
+ * @param {Function} next - The next middleware function in the Express.js route.
+ */
 const handleDatabaseError = (error, next) => {
   if (error.code === "ER_NO_REFERENCED_ROW_2") {
     error.status = 400;
@@ -19,6 +23,7 @@ const handleDatabaseError = (error, next) => {
   next(error);
 };
 
+/** Get all visible products for customers. */
 const getProducts = async (req, res, next) => {
   try {
     res.json(await listAllProducts());
@@ -27,6 +32,7 @@ const getProducts = async (req, res, next) => {
   }
 };
 
+/** Get one product by its ID. */
 const getProductById = async (req, res, next) => {
   try {
     const product = await findProductById(req.params.id);
@@ -41,6 +47,7 @@ const getProductById = async (req, res, next) => {
   }
 };
 
+/** Upload an image for a product. */
 const postProductImage = (req, res, next) => {
   if (!req.file) {
     const error = new Error("Please select an image.");
@@ -54,6 +61,7 @@ const postProductImage = (req, res, next) => {
   });
 };
 
+/** Add a new product. */
 const postProduct = async (req, res, next) => {
   try {
     const result = await addProduct(req.body);
@@ -63,6 +71,7 @@ const postProduct = async (req, res, next) => {
   }
 };
 
+/** Update an existing product. */
 const putProduct = async (req, res, next) => {
   try {
     const result = await modifyProduct(req.params.id, req.body);
@@ -77,6 +86,7 @@ const putProduct = async (req, res, next) => {
   }
 };
 
+/** Delete a product. */
 const deleteProduct = async (req, res, next) => {
   try {
     const result = await removeProduct(req.params.id);
@@ -91,6 +101,7 @@ const deleteProduct = async (req, res, next) => {
   }
 };
 
+/** Get all products for admin, including hidden ones. */
 const getAdminProducts = async (req, res, next) => {
   try {
     res.json(await listAllProducts(true));
@@ -99,6 +110,7 @@ const getAdminProducts = async (req, res, next) => {
   }
 };
 
+/** Change the visibility of a product. */
 const patchProductVisibility = async (req, res, next) => {
   try {
     const result = await setProductVisibility(

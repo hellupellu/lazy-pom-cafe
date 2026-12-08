@@ -57,7 +57,6 @@
 .admin-link.active {
   background-color: rgb(94, 62, 39);
   color: white;
-  border-left: 4px solid rgb(243, 231, 217);
 }
 
 .admin-link.disabled {

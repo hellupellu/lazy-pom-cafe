@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { CartContext } from "./cart-context";
 
+/** Manages the shopping cart state and share it with other components.
+ * @param {Object} props - the component's properties.
+ * @param {React.ReactNode} props.children - The child components that will have access to the cart context.
+ */
 const CartProvider = ({ children }) => {
+  /** Load the saved shopping cart. */
   const [cartItems, setCartItems] = useState(() => {
     const userId = localStorage.getItem("customerToken")
       ? localStorage.getItem("customerId")
@@ -14,6 +19,7 @@ const CartProvider = ({ children }) => {
     return savedCart ? JSON.parse(savedCart) : [];
   });
 
+  /** Save the shopping cart when it changes. */
   useEffect(() => {
     const userId = localStorage.getItem("customerToken")
       ? localStorage.getItem("customerId")
@@ -26,7 +32,10 @@ const CartProvider = ({ children }) => {
     }
   }, [cartItems]);
 
-  // Lisää tuote ostoskoriin
+  /** Add a product to the shopping cart.
+   * @param {Object} product - the product to add to the cart.
+   * @param {number} quantity - the quantity of the product to add.
+   */
   const addToCart = (product, quantity) => {
     const existingItem = cartItems.find(
       (item) => item.product_id === product.product_id,
@@ -52,7 +61,10 @@ const CartProvider = ({ children }) => {
     }
   };
 
-  // Muuttaa tuotteen määrää
+  /** Change the quantity of a product in the shopping cart.
+   * @param {number} productId - the ID of the product to change the quantity for.
+   * @param {number} amount - the amount to change the quantity by (positive or negative).
+   */
   const changeQuantity = (productId, amount) => {
     const updatedCart = cartItems
       .map((item) => {
@@ -66,7 +78,9 @@ const CartProvider = ({ children }) => {
     setCartItems(updatedCart);
   };
 
-  // Poistaa tuotteen ostoskorista
+  /** Remove a product from the shopping cart.
+   * @param {number} productId - the ID of the product to remove from the cart.
+   */
   const removeFromCart = (productId) => {
     const updatedCart = cartItems.filter(
       (item) => item.product_id !== productId,
@@ -75,6 +89,9 @@ const CartProvider = ({ children }) => {
     setCartItems(updatedCart);
   };
 
+  /** Combine the guest cart with the user's cart after login.
+   * @param {number} userId - the ID of the logged-in user.
+   */
   const loginCart = (userId) => {
     const guestCart = JSON.parse(sessionStorage.getItem("lazyPomCart") || "[]");
 
@@ -102,6 +119,7 @@ const CartProvider = ({ children }) => {
     setCartItems(updatedCart);
   };
 
+  /** Clear the shopping cart. */
   const clearCart = () => {
     const userId = localStorage.getItem("customerId");
 
@@ -114,6 +132,7 @@ const CartProvider = ({ children }) => {
     setCartItems([]);
   };
 
+  /** Clear the shopping cart and user information when the user logs out. */
   const logoutCart = () => {
     localStorage.removeItem("customerToken");
     localStorage.removeItem("customerId");

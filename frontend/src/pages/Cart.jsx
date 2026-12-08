@@ -2,9 +2,11 @@ import { Link } from "react-router";
 import { useCartContext } from "../hooks/contextHooks";
 import "./Cart.css";
 
+/** Show the shopping cart and its products. */
 function Cart() {
   const { cartItems, changeQuantity, removeFromCart } = useCartContext();
 
+  /** Calculate the total price and quantity of all products. */
   let totalPrice = 0;
   let totalQuantity = 0;
 

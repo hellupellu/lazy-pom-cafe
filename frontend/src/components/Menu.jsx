@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useProducts } from "../hooks/productHooks";
 import "./Menu.css";
 
+/** Show the menu for humans and dogs. */
 function Menu() {
   const [activeMenu, setActiveMenu] = useState("human");
 
@@ -19,6 +20,10 @@ function Menu() {
     (product) => product.category === "dog_treat",
   );
 
+  /** Render a list of products.
+   * @param {Array} items - The products to render.
+   * @returns {JSX.Element} The rendered product list.
+   */
   const renderProducts = (items) => {
     if (items.length === 0) {
       return <p>No products available yet.</p>;
@@ -45,11 +50,7 @@ function Menu() {
               </div>
 
               {product.menu_type === "daily" && (
-                <span className="menu-item-type">Daily</span>
-              )}
-
-              {product.menu_type === "weekly_special" && (
-                <span className="menu-item-type">Weekly special</span>
+                <span className="menu-item-type">Daily Deal</span>
               )}
 
               {product.description && <p>{product.description}</p>}

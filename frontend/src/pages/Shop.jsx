@@ -6,6 +6,7 @@ import "./Shop.css";
 import SideCart from "../components/SideCart";
 import { useProducts } from "../hooks/productHooks";
 
+/** Show products for humans and dogs. */
 function Shop() {
   const { products, loading, error } = useProducts();
 
@@ -14,6 +15,7 @@ function Shop() {
     location.state?.returnToShop ? location.state.activeMenu : "human",
   );
 
+  /** Scroll to the products when returning to the shop. */
   useEffect(() => {
     if (!loading && location.state?.returnToShop) {
       document.querySelector(".shop-categories")?.scrollIntoView({
@@ -29,6 +31,7 @@ function Shop() {
 
   const { addToCart } = useCartContext();
 
+  /** Filter products for humans or dogs. */
   const filteredProducts = products.filter((product) => {
     if (activeMenu === "dog") {
       return product.category === "dog_treat";
@@ -37,6 +40,7 @@ function Shop() {
     return product.category !== "dog_treat";
   });
 
+  /** Group products by their category. */
   const productGroups =
     activeMenu === "human"
       ? [
@@ -45,6 +49,9 @@ function Shop() {
         ]
       : [{ title: "Treats", category: "dog_treat" }];
 
+  /** Add a product to the cart and show a notification.
+   * @param {Object} product - The product to add to the cart.
+   */
   const handleAddToCart = (product) => {
     addToCart(product, 1);
 

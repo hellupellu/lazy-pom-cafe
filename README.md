@@ -63,13 +63,14 @@ Testing: Playwright, Jest, Supertest and Google Lighthouse
 ### Customer
 
 1. Open the website and expole the homepage.
-2. Check the menu, deals, gallery and location.
-3. Go to Shop and view products.
-4. Add products to the shopping cart.
-5. Open View cart and continue to checkout.
-6. Choose a pickup date and time and place an order.
-7. Register or log in to test the profile and order history.
-8. Try sending a message using the contact form.
+2. Turn the cafe's own Spotify playlist on while exploring the homepage.
+3. Check the menu, deals, gallery and location.
+4. Go to Shop and view products.
+5. Add products to the shopping cart.
+6. Open View cart and continue to checkout.
+7. Choose a pickup date and time and place an order.
+8. Register or log in to test the profile and order history.
+9. Try sending a message using the contact form.
 
 ### Admin
 

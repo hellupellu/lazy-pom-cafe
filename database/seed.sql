@@ -65,3 +65,10 @@ INSERT INTO OrderItems (quantity, price_at_order, order_id, product_id) VALUES
 (1, 1.50, 3, 3),
 (1, 6.50, 4, 4),
 (2, 5.90, 5, 1);
+
+-- Gallerian oletuskuvat
+INSERT INTO GalleryImages (image_id, image_url) VALUES
+(1, '/dog1.jpg'),
+(2, '/dog2.jpg'),
+(3, '/dog3.jpg'),
+(4, '/dog4.jpg');

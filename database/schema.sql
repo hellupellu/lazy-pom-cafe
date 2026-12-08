@@ -1,4 +1,6 @@
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS GalleryImages;
+DROP TABLE IF EXISTS Feedbacks;
 DROP TABLE IF EXISTS OrderItems;
 DROP TABLE IF EXISTS Orders;
 DROP TABLE IF EXISTS ProductAllergens;
@@ -72,3 +74,16 @@ CREATE TABLE OrderItems (
   CONSTRAINT chk_orderitems_price CHECK (price_at_order >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+
+CREATE TABLE GalleryImages (
+  image_id INT AUTO_INCREMENT PRIMARY KEY,
+  image_url VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE Feedbacks (
+  feedback_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  message TEXT NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
